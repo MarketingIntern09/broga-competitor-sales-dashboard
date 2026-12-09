@@ -55,7 +55,7 @@ Recommended check (not a recorded rule): after any change to the collector, comp
 
 ## Known issues
 
-- The SharePoint upload can log "UPLOAD FAILED … size mismatch" even though the upload worked: SharePoint adds document properties, so the stored file is larger. A fix to `scripts/upload_to_onedrive.mjs` is written on the original laptop but not yet committed.
+- The SharePoint upload can log "UPLOAD FAILED … size mismatch" even though the upload worked: SharePoint adds document properties, so the stored file is larger. Fixed on 9 Dec 2026 (commit 0fbdc0b): `scripts/upload_to_onedrive.mjs` now checks the file name, that the stored file is not smaller than the one sent, and that it was just modified. If the old message appears again, check the run log.
 
 ## Copying this tracker to a new project
 
