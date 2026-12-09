@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "about": "Survey updates to land area, BUA, SPA, nett price, rebate and remarks, saved from the dashboard through \"Update details\" GitHub issues. Base values (13/10/2026) live in index.html.",
+  "projects": {
+    "Queensbury @ Mahkota Hills": [
+      {
+        "surveyDate": "2026-12-04",
+        "details": {
+          "land area": "20' x 70'",
+          "bua": "1,562 sqft\n1,657 sqft\n1,684 sqft\n1,758 sqft",
+          "spa price": "RM 511,000 (RM 327 PSF)\nRM 533,000 (RM 322 PSF)\nRM 533,000 (RM 317 PSF)\nRM 544,000 (RM 309 PSF)",
+          "nett price": "RM 460,000 (RM 294 PSF)\nRM 480,000 (RM 290 PSF)\nRM 480,000 (RM 285 PSF)\nRM 490,000 (RM 279 PSF)",
+          "rebate": "10%",
+          "remarks": "Free AC Piping for Master Bed room & Living Room\nFree AC Point for other rooms."
+        },
+        "issue": 3,
+        "savedOn": "2026-12-09"
+      }
+    ]
+  }
+}

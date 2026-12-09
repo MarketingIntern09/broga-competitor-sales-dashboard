@@ -1,21 +1,115 @@
 {
  "about": "The one list of competitor projects. Each entry: development (which Newfields development it is compared with), project (name shown everywhere), id (TEDUH project ID, as in https://teduh.kpkt.gov.my/api/unit-projek-swasta/<id>), total (comparison units). type/groups only where the collector needs a special unit split (see scripts/collect_teduh.mjs). Read by the collector, the page and the Excel scripts.",
- "developments": ["Broga", "Subang Bestari"],
+ "developments": [
+  "Broga",
+  "Subang Bestari"
+ ],
  "projects": [
-  { "development": "Broga", "project": "Balau Homes 2A", "id": "20094-4", "total": 113 },
-  { "development": "Broga", "project": "Balau Homes 2C", "id": "20094-5", "total": 48 },
-  { "development": "Broga", "project": "Springvale Sempurna Heights", "id": "19321-4", "total": 335, "type": "springvale" },
-  { "development": "Broga", "project": "Zinnia Residences", "id": "19959-3", "total": 149 },
-  { "development": "Broga", "project": "M Legasi Phase 1", "id": "30897-1", "total": 330, "type": "mlegasi1" },
-  { "development": "Broga", "project": "M Legasi Phase 2", "id": "30897-2", "total": 256, "type": "mlegasi2" },
-  { "development": "Broga", "project": "M Legasi Phase 3", "id": "30897-3", "total": 231, "type": "mlegasi3" },
-  { "development": "Broga", "project": "Sapphire Residence @Diamond City", "id": "13170-7", "total": 136, "type": "terrace" },
-  { "development": "Broga", "project": "Birchpark @Eco Forest", "id": "19150-17", "total": 152, "type": "birchpark" },
-  { "development": "Broga", "project": "Chorus @Setia Ecohill 2", "id": "14421-21", "total": 99 },
-  { "development": "Broga", "project": "Banyan @Setia Ecohill 2", "id": "14421-22", "total": 113 },
-  { "development": "Broga", "project": "Amani Gallery Homes", "id": "6868-20", "total": 81 },
-  { "development": "Broga", "project": "Majestic Flora", "id": "12069-7", "total": 140, "type": "apigroups",
-    "groups": [["60014", 128, "20’ x 73’"], ["60015", 12, "20’ x 80’"]],
-    "note": "Added 2026-11-16 (TEDUH name RESIDENSI FLORA). Layouts mapped by TEDUH group, confirmed by the user from list prices: 60014 ≈ RM 777k (20' x 73' SPA RM 776k), 60015 ≈ RM 812k (20' x 80')." }
+  {
+   "development": "Broga",
+   "project": "Balau Homes 2A",
+   "id": "20094-4",
+   "total": 113
+  },
+  {
+   "development": "Broga",
+   "project": "Balau Homes 2C",
+   "id": "20094-5",
+   "total": 48
+  },
+  {
+   "development": "Broga",
+   "project": "Springvale Sempurna Heights",
+   "id": "19321-4",
+   "total": 335,
+   "type": "springvale"
+  },
+  {
+   "development": "Broga",
+   "project": "Zinnia Residences",
+   "id": "19959-3",
+   "total": 149
+  },
+  {
+   "development": "Broga",
+   "project": "M Legasi Phase 1",
+   "id": "30897-1",
+   "total": 330,
+   "type": "mlegasi1"
+  },
+  {
+   "development": "Broga",
+   "project": "M Legasi Phase 2",
+   "id": "30897-2",
+   "total": 256,
+   "type": "mlegasi2"
+  },
+  {
+   "development": "Broga",
+   "project": "M Legasi Phase 3",
+   "id": "30897-3",
+   "total": 231,
+   "type": "mlegasi3"
+  },
+  {
+   "development": "Broga",
+   "project": "Sapphire Residence @Diamond City",
+   "id": "13170-7",
+   "total": 136,
+   "type": "terrace"
+  },
+  {
+   "development": "Broga",
+   "project": "Birchpark @Eco Forest",
+   "id": "19150-17",
+   "total": 152,
+   "type": "birchpark"
+  },
+  {
+   "development": "Broga",
+   "project": "Chorus @Setia Ecohill 2",
+   "id": "14421-21",
+   "total": 99
+  },
+  {
+   "development": "Broga",
+   "project": "Banyan @Setia Ecohill 2",
+   "id": "14421-22",
+   "total": 113
+  },
+  {
+   "development": "Broga",
+   "project": "Amani Gallery Homes",
+   "id": "6868-20",
+   "total": 81
+  },
+  {
+   "development": "Broga",
+   "project": "Majestic Flora",
+   "id": "12069-7",
+   "total": 140,
+   "type": "apigroups",
+   "groups": [
+    [
+     "60014",
+     128,
+     "20’ x 73’"
+    ],
+    [
+     "60015",
+     12,
+     "20’ x 80’"
+    ]
+   ],
+   "note": "Added 2026-11-16 (TEDUH name RESIDENSI FLORA). Layouts mapped by TEDUH group, confirmed by the user from list prices: 60014 ≈ RM 777k (20' x 73' SPA RM 776k), 60015 ≈ RM 812k (20' x 80')."
+  },
+  {
+   "development": "Broga",
+   "project": "Queensbury @ Mahkota Hills",
+   "id": "14070-8",
+   "total": 275,
+   "teduhName": "QUEENSBURY @ MAHKOTA HILLS FASA 8A2 & 8A3 PARCEL 2",
+   "added": "2026-12-09"
+  }
  ]
 }

@@ -26322,6 +26322,45 @@
       "mappedId": "19959-3",
       "static": {},
       "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Queensbury @ Mahkota Hills",
+      "date": "2026-12-09",
+      "raw": "94% Signed (258/275 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 258,
+          "total": 275,
+          "configuredTotal": 275,
+          "scopeChanged": false,
+          "reportedPct": 94,
+          "raw": "258/275 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 258,
+      "booked": 0,
+      "total": 275,
+      "signedPct": 93.81818181818183,
+      "apiUnitCount": 275,
+      "configuredTotal": 275,
+      "previousTotal": null,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "14070-8",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
     }
-  ]
+  ],
+  "lastSingleProjectRun": {
+    "timestamp": "2026-12-09T07:23:55.293Z",
+    "date": "2026-12-09",
+    "attempted": 1,
+    "succeeded": 1,
+    "failed": [],
+    "project": "Queensbury @ Mahkota Hills"
+  }
 }
