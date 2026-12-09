@@ -90,7 +90,7 @@ jobs:
           fi
 
       # Copies the weekly workbook(s) to the SharePoint Marketing library:
-      # 03_Outputs/<development> Competitor Sales (Broga, Subang Bestari, ...) so nobody has to download it by hand.
+      # 03_Outputs/TEDUH Excel Files, one <Development>_Weekly_Tracking.xlsx per development so nobody has to download it by hand.
       # Skipped (with a notice) until the five secrets exist. A failure here does not stop the run above.
       - name: Upload weekly workbook to SharePoint library
         continue-on-error: true

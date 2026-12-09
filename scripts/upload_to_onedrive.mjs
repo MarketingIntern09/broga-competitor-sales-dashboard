@@ -3,18 +3,21 @@
 // ONEDRIVE_FOLDER_PATH is no longer used (Broga moved out of Intern/ on 9 Dec 2026).
 import fs from 'node:fs';
 
-// Every development's workbook goes to 03_Outputs/<development> Competitor Sales in the Marketing library,
-// shared with everyone working on it (user's choice, 9 Dec 2026: Broga moved there from
-// Intern/03_Outputs/Dashboards/Broga Competitor Sales (TEDUH)). Broga must exist; other developments are
+// Every development's workbook goes to ONE shared folder, 03_Outputs/TEDUH Excel Files in the Marketing
+// library, as <Development>_Weekly_Tracking.xlsx (user's choice, 9 Dec 2026: the user renamed the folder and
+// asked that new developments appear there as new files). Broga must exist; other developments are
 // uploaded once their workbook exists (built only when they have projects and collected history).
+// The upload is by path: if the folder is renamed in SharePoint, change EXCEL_FOLDER here too,
+// otherwise the job silently creates the old folder again.
 const required = ['MS_TENANT_ID', 'MS_CLIENT_ID', 'MS_CLIENT_SECRET', 'ONEDRIVE_DRIVE_ID'];
 const missing = required.filter(k => !process.env[k]);
 if (missing.length) throw new Error(`Missing GitHub Actions secrets: ${missing.join(', ')}`);
 const LISTED = JSON.parse(fs.readFileSync('data/projects.json', 'utf8'));
+const EXCEL_FOLDER = '03_Outputs/TEDUH Excel Files';
 const TARGETS = [
-  { file: 'Broga_Weekly_Tracking.xlsx', folder: '03_Outputs/Broga Competitor Sales', required: true },
+  { file: 'Broga_Weekly_Tracking.xlsx', folder: EXCEL_FOLDER, required: true },
   ...(LISTED.developments ?? []).filter(d => d !== 'Broga').map(d =>
-    ({ file: `${d.replace(/\s+/g, '_')}_Weekly_Tracking.xlsx`, folder: `03_Outputs/${d} Competitor Sales`, required: false })),
+    ({ file: `${d.replace(/\s+/g, '_')}_Weekly_Tracking.xlsx`, folder: EXCEL_FOLDER, required: false })),
 ];
 // Check before uploading anything: the Broga workbook exists and is not empty.
 for (const t of TARGETS) {

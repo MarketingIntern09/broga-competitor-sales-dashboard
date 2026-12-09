@@ -26,7 +26,7 @@ Within a few minutes the "Add competitor project" job (`.github/workflows/add-pr
 
 Reload the dashboard afterwards. Weekly movement starts once there is a week of daily records. Add land area, BUA and prices with **Edit property details** → **Save for everyone**.
 
-**New development:** it appears in the Project development list, gets its own `<Name>_Weekly_Tracking.xlsx` (spaces become `_`), and its Excel goes to the Marketing library folder `03_Outputs/<Name> Competitor Sales` (the same rule as Subang Bestari). Broga's Excel is in `03_Outputs/Broga Competitor Sales`.
+**New development:** it appears in the Project development list and gets its own `<Name>_Weekly_Tracking.xlsx` (spaces become `_`), saved next to the others in the Marketing library folder `03_Outputs/TEDUH Excel Files`.
 
 **Not possible from the form:** projects whose units must be split into batches or layouts (like Springvale or M Legasi), changing or removing a project, renaming a development. Ask Claude for these (edit `data/projects.json`, see below).
 
@@ -47,6 +47,32 @@ All competitor projects are in **one file: `data/projects.json`**. The collector
 | `type`, `groups` | Only for projects whose units must be split into batches or layouts (see the Broga examples and `scripts/collect_teduh.mjs`). Leave them out for a normal project |
 
 A project added by hand appears after the next daily collection (08:30). Until a development has projects, its page says "No projects yet" and no workbook is built for it.
+
+## Checklist after an update (where to check the Excel)
+
+**All Excel files are in ONE SharePoint folder:** Marketing library (NF AI Workspace) › `03_Outputs` › `TEDUH Excel Files`, one file per development: `Broga_Weekly_Tracking.xlsx`, `Subang_Bestari_Weekly_Tracking.xlsx`, and so on (spaces become `_`). A new development appears there as a new file; no new folder is made. This is the file everyone opens. The dashboard's "Open weekly tracking workbook" button opens the Broga one.
+
+After adding a project, saving details, recording a release or changing code, check in this order:
+
+1. **The request was applied.** For a dashboard save, the GitHub issue gets a comment starting "Applied" and is closed within a few minutes. A comment saying "Not applied" says why; nothing changed.
+2. **The Excel job ran.** GitHub › **Actions** › "Daily and Weekly Competitor Excel Refresh": the newest run is green, and its "Upload" step log has `Uploaded <Development>_Weekly_Tracking.xlsx`. A line `not built this run` for a development means it has no projects or no collected day yet.
+3. **The file changed in SharePoint.** In `03_Outputs/TEDUH Excel Files` the file's "Modified" time is a few minutes ago. Check in the browser: the synced copy in File Explorer can lag behind for a while.
+4. **The content is right.** Open the file: **Snapshot History** has today's row for the project, and the **month tab** (e.g. `Dec 2026`) shows it. The **Master View** has one column per Monday, so a project first collected mid-week appears there from the next Monday.
+5. **The dashboard shows it.** Reload the page, choose the development in **Project development**, and find the project. After a code push GitHub Pages needs about 1 minute; reload again if the old page shows.
+6. **The numbers match TEDUH.** For 2–3 projects, open `https://teduh.kpkt.gov.my/api/unit-projek-swasta/<id>` and compare the sold count with the dashboard.
+
+If step 2 is red, open the failed step's log and report the error to the repo owner. Do not re-run jobs over and over, and never print or change secrets.
+
+## Working together (more than one person or Claude)
+
+- **One shared code base:** this repo. Each person has a working copy (clone) on their laptop. Before every task run `git pull`; after a change the user has approved, commit and push to `main` (main is the live dashboard). Bigger changes (layout, scripts, workflows): build on a branch and agree with the repo owner first.
+- **Where to keep a clone:** in your own working folder in the SharePoint library (company policy: working files stay in the department library), e.g. your `02_Working` folder. Not in `03_Outputs`: the clone contains its own copy of `Broga_Weekly_Tracking.xlsx`, which looks like the real file but only changes on `git pull`. The real files are in `03_Outputs/TEDUH Excel Files`.
+- **Who looks after what:** Broga is looked after by the repo owner (MarketingIntern09), Subang Bestari by WilliamKhooNF (collaborator). Do not change another development's projects, data or Excel without that person's agreement.
+- **Typing into the Excel is overwritten:** every Excel job run (daily 09:00, and after every dashboard save) rebuilds the whole workbook, so cells typed by hand are lost. Make changes through the dashboard (**Edit property details**, **+ Add competitor project**, **Confirm release**).
+- **What TEDUH has and what it does not:** per unit, TEDUH gives the unit number, title number, sold or not, Bumi quota, list price (`hargaJualan`) and the price in the signed SPA (`hargaSPJB`). Land area, built-up area, rebate and remarks are **not** on TEDUH: they come from site surveys, entered with **Edit property details**.
+- **Collaborators only:** the dashboard's save buttons open a GitHub issue; the jobs act only on issues from the repo owner or a collaborator. Anyone else's request is skipped.
+- **SharePoint key:** the upload uses GitHub secrets that only the repo owner manages. If the upload fails with an authentication error, tell the owner; do not try to fix secrets.
+- **If the SharePoint folder is renamed or moved:** change `EXCEL_FOLDER` in `scripts/upload_to_onedrive.mjs` in the same go. The upload saves by folder path, so otherwise the job quietly creates the old folder again.
 
 ## How it works
 
@@ -71,7 +97,7 @@ The page (`index.html`) reads the files in `data/` and has a "Refresh from TEDUH
 | `data/projects.json` | The competitor list for both developments (name, TEDUH ID, total, development) |
 | `scripts/collect_teduh.mjs` | Daily collector; reads `data/projects.json` |
 | `scripts/export_competitor_workbook.mjs`, `scripts/export_daily_weekly_reports.py` | Build the Excel workbooks for one development: `node scripts/export_competitor_workbook.mjs "Subang Bestari"` then `python scripts/export_daily_weekly_reports.py "Subang Bestari"` (no name = Broga) |
-| `scripts/upload_to_onedrive.mjs` | Uploads the weekly workbooks to SharePoint (needs secrets): every development to `03_Outputs/<development> Competitor Sales` in the Marketing library (Broga: `03_Outputs/Broga Competitor Sales`) |
+| `scripts/upload_to_onedrive.mjs` | Uploads the weekly workbooks to SharePoint (needs secrets): all developments to the Marketing library folder `03_Outputs/TEDUH Excel Files` (folder set in `EXCEL_FOLDER`) |
 | `scripts/apply_release_confirmation.mjs`, `scripts/apply_details_update.mjs`, `scripts/apply_add_project.mjs` | Run by the issue jobs |
 | `scripts/import_history_from_excel.py` | One-off import of older history from Excel |
 | `data/teduh-history.json`, `data/teduh-unit-prices.json` | Daily history. Never overwrite or delete past days |
@@ -105,13 +131,13 @@ Recommended check (not a recorded rule): after any change to the collector, comp
 Not needed for Subang Bestari or any other new development: add it from the dashboard (see "Adding a competitor project"). These steps are for a completely separate copy.
 
 1. **Copy the repo.** Signed in to the new owner's GitHub account, open https://github.com/new/import and paste `https://github.com/MarketingIntern09/broga-competitor-sales-dashboard`. This keeps the hidden `.github` folder; uploading a zip through the website can lose it.
-2. **Get the files on the laptop.** In the Claude desktop app (Code tab), ask Claude to download (clone) the new repo into the approved SharePoint project folder.
+2. **Get the files on the laptop.** In the Claude desktop app (Code tab), ask Claude to download (clone) the new repo into your working folder in the approved SharePoint library (not `03_Outputs`).
 3. **Replace the Broga parts.** Ask Claude to:
     - replace the project list in `data/projects.json` with the new competitor projects (Claude finds each TEDUH ID in the browser; the user confirms)
     - clear the Broga history in `data/` (start fresh) and reset `data/scope-config.json`
     - rename "Broga" in `index.html`, the scripts, the workflows and the Excel file name
     - nothing to change for the save buttons and shared data: the page works out its own repo from its GitHub Pages address (`<owner>.github.io/<repo>`), and hides the Broga "open in SharePoint" button on copies. A copy pulled before 9 Dec 2026 still points to the Broga repo: replace its `index.html` with the current one first
-    - for the new tracker's own SharePoint Excel, ask IT for its own key and add the 5 secrets to the new repo; then add its own "open in SharePoint" link
+    - for the new tracker's own SharePoint Excel, ask IT for its own key and add the 4 secrets to the new repo; then add its own "open in SharePoint" link
 4. **Turn things on in GitHub.** Under **Actions**, enable workflows (GitHub may turn them off in a copy). Under **Settings → Pages**, set Source to branch `main`, folder `/`.
 5. **Test.** In **Actions**, run "Daily TEDUH collection" by hand, then check that the page shows the new projects and the numbers match TEDUH.
 
