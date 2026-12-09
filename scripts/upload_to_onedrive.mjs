@@ -1,16 +1,29 @@
-// Uploads the weekly competitor workbook to a SharePoint/OneDrive library folder via Microsoft Graph.
+// Uploads each development's weekly competitor workbook to a SharePoint library folder via Microsoft Graph.
 // Needs these GitHub Actions secrets: MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET, ONEDRIVE_DRIVE_ID, ONEDRIVE_FOLDER_PATH
 // (ONEDRIVE_FOLDER_PATH = folder inside the library, e.g. "Intern/03_Outputs/Dashboards/Broga Competitor Sales (TEDUH)").
 import fs from 'node:fs';
 
-const FILES = ['Broga_Weekly_Tracking.xlsx'];
+// Broga goes to ONEDRIVE_FOLDER_PATH as before. Every other development in data/projects.json goes to
+// 03_Outputs/<development> Competitor Sales in the same library (user's choice for Subang Bestari,
+// 9 Dec 2026), and only once its workbook exists: a development is built only when it has projects
+// and collected history.
 const required = ['MS_TENANT_ID', 'MS_CLIENT_ID', 'MS_CLIENT_SECRET', 'ONEDRIVE_DRIVE_ID', 'ONEDRIVE_FOLDER_PATH'];
 const missing = required.filter(k => !process.env[k]);
 if (missing.length) throw new Error(`Missing GitHub Actions secrets: ${missing.join(', ')}`);
-// Check before uploading anything: the workbook exists and is not empty.
-for (const f of FILES) {
-  if (!fs.existsSync(f) || fs.statSync(f).size === 0) throw new Error(`Workbook missing or empty: ${f}`);
+const LISTED = JSON.parse(fs.readFileSync('data/projects.json', 'utf8'));
+const TARGETS = [
+  { file: 'Broga_Weekly_Tracking.xlsx', folder: process.env.ONEDRIVE_FOLDER_PATH, required: true },
+  ...(LISTED.developments ?? []).filter(d => d !== 'Broga').map(d =>
+    ({ file: `${d.replace(/\s+/g, '_')}_Weekly_Tracking.xlsx`, folder: `03_Outputs/${d} Competitor Sales`, required: false })),
+];
+// Check before uploading anything: the Broga workbook exists and is not empty.
+for (const t of TARGETS) {
+  const ok = fs.existsSync(t.file) && fs.statSync(t.file).size > 0;
+  if (!ok && t.required) throw new Error(`Workbook missing or empty: ${t.file}`);
+  if (!ok) console.log(`::notice::${t.file} not built this run (no projects or no history yet); not uploaded.`);
+  t.skip = !ok;
 }
+const FILES = TARGETS.filter(t => !t.skip);
 
 const form = new URLSearchParams({
   client_id: process.env.MS_CLIENT_ID,
@@ -27,10 +40,10 @@ const tokenText = await tokenRes.text();
 if (!tokenRes.ok) throw new Error(`Microsoft Graph token request failed (${tokenRes.status}): ${tokenText.slice(0, 500)}`);
 const token = JSON.parse(tokenText).access_token;
 
-const folder = process.env.ONEDRIVE_FOLDER_PATH.split('/').filter(Boolean).map(encodeURIComponent).join('/');
 const failures = [];
 const uploadStart = Date.now();
-for (const f of FILES) {
+for (const { file: f, folder: folderPath } of FILES) {
+  const folder = folderPath.split('/').filter(Boolean).map(encodeURIComponent).join('/');
   const body = fs.readFileSync(f);
   const url = `https://graph.microsoft.com/v1.0/drives/${encodeURIComponent(process.env.ONEDRIVE_DRIVE_ID)}/root:/${folder}/${encodeURIComponent(f)}:/content`;
   try {
@@ -57,4 +70,4 @@ for (const f of FILES) {
   await new Promise(r => setTimeout(r, 1000));
 }
 if (failures.length) throw new Error(`${failures.length} of ${FILES.length} uploads failed:\n${failures.join('\n')}`);
-console.log(`Weekly workbook uploaded.`);
+console.log(`Weekly workbook(s) uploaded: ${FILES.map(t => t.file).join(', ')}.`);

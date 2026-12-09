@@ -38,10 +38,22 @@ jobs:
           python -m pip install openpyxl
 
       - name: Generate base competitor workbook from history
-        run: node scripts/export_competitor_workbook.mjs
+        run: node scripts/export_competitor_workbook.mjs Broga
 
       - name: Generate weekly tracking workbook (the daily workbook is built as part of the same script but is not published)
-        run: python scripts/export_daily_weekly_reports.py
+        run: python scripts/export_daily_weekly_reports.py Broga
+
+      # Every other development (e.g. Subang Bestari) has its own workbook, built only when
+      # data/projects.json lists projects for it and it has collected history (a notice says otherwise).
+      # A problem here never stops the Broga workbook.
+      - name: Generate workbooks for the other developments
+        continue-on-error: true
+        run: |
+          node -e "const j=require('./data/projects.json');for(const d of j.developments) if(d!=='Broga'&&j.projects.some(p=>p.development===d)) console.log(d)" > other-developments.txt
+          [ -s other-developments.txt ] || echo "::notice::No other development has projects yet."
+          while IFS= read -r dev; do
+            node scripts/export_competitor_workbook.mjs "$dev" && python scripts/export_daily_weekly_reports.py "$dev" || echo "::warning::The $dev workbook could not be built; see the log above."
+          done < other-developments.txt
 
       - name: Save weekly workbook as workflow artifact
         uses: actions/upload-artifact@v4
@@ -54,11 +66,22 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Save the other developments' workbooks as workflow artifact (when built)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Other-Developments-Tracking
+          path: |
+            *.xlsx
+            !Broga_*.xlsx
+          if-no-files-found: ignore
+          retention-days: 30
+
       - name: Publish latest weekly workbook to repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Broga_Weekly_Tracking.xlsx
+          for f in *_Weekly_Tracking.xlsx; do git add "$f"; done
           if git diff --cached --quiet; then
             echo "Weekly workbook is unchanged."
           else
@@ -66,7 +89,8 @@ jobs:
             git push
           fi
 
-      # Copies the weekly workbook to the SharePoint library so nobody has to download it by hand.
+      # Copies the weekly workbook(s) to the SharePoint library (Broga to ONEDRIVE_FOLDER_PATH;
+      # every other development to 03_Outputs/<development> Competitor Sales in the same library) so nobody has to download it by hand.
       # Skipped (with a notice) until the five secrets exist. A failure here does not stop the run above.
       - name: Upload weekly workbook to SharePoint library
         continue-on-error: true

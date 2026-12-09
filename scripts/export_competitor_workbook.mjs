@@ -5,7 +5,15 @@ import ExcelJS from 'exceljs';
 const ROOT = process.cwd();
 const HTML_PATH = path.join(ROOT, 'index.html');
 const HISTORY_PATH = path.join(ROOT, 'data', 'teduh-history.json');
-const OUT_PATH = path.join(ROOT, 'Broga_Competitor_Sales_Analysis.xlsx');
+// Usage: node scripts/export_competitor_workbook.mjs [development]   (default "Broga").
+// Only that development's projects (data/projects.json; projects not listed there count as Broga).
+const LISTED = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'projects.json'), 'utf8'));
+const DEVELOPMENT = (process.argv[2] || 'Broga').trim();
+if (!(LISTED.developments ?? []).includes(DEVELOPMENT)) throw new Error(`Unknown development "${DEVELOPMENT}"; data/projects.json lists ${JSON.stringify(LISTED.developments)}.`);
+const PREFIX = DEVELOPMENT.replace(/\s+/g, '_'); // "Subang Bestari" -> "Subang_Bestari"
+const developmentOf = project => (LISTED.projects ?? []).find(p => p.project === project)?.development || 'Broga';
+const OUT_NAME = `${PREFIX}_Competitor_Sales_Analysis.xlsx`;
+const OUT_PATH = path.join(ROOT, OUT_NAME);
 
 function loadEmbeddedData(html) {
   const marker = 'const DATA=';
@@ -149,8 +157,14 @@ const SEED_PATH = path.join(ROOT, 'data', 'history-seed.json');
 if (fs.existsSync(SEED_PATH)) data.history = JSON.parse(fs.readFileSync(SEED_PATH, 'utf8')).records;
 const shared = JSON.parse(fs.readFileSync(HISTORY_PATH, 'utf8'));
 if (!Array.isArray(shared.records)) throw new Error('data/teduh-history.json does not contain a records array.');
-const history = mergeRecords(data, shared.records);
-if (!history.length) throw new Error('No valid dated records were found.');
+const history = mergeRecords(data, shared.records).filter(r => developmentOf(r.project) === DEVELOPMENT);
+if (!history.length) {
+  if (DEVELOPMENT === 'Broga') throw new Error('No valid dated records were found.');
+  // A new development has no history until its first daily TEDUH collection.
+  console.log(`::notice::No ${DEVELOPMENT} history yet; ${OUT_NAME} not built.`);
+  if (fs.existsSync(OUT_PATH)) fs.rmSync(OUT_PATH);
+  process.exit(0);
+}
 
 const byProject = new Map();
 for (const r of history) {
@@ -187,7 +201,7 @@ for (const [project, records] of byProject) {
 projects.sort((a, b) => a.project.localeCompare(b.project));
 
 const wb = new ExcelJS.Workbook();
-wb.creator = 'Broga Competitor Sales Dashboard';
+wb.creator = `${DEVELOPMENT} Competitor Sales Dashboard`;
 wb.created = new Date();
 wb.modified = new Date();
 const ws = wb.addWorksheet('Weekly Comparison', { views: [{ state: 'frozen', xSplit: 1, ySplit: 5, topLeftCell: 'B6' }] });
@@ -196,7 +210,7 @@ ws.getColumn(1).width = 25;
 
 const totalCols = 1 + projects.reduce((n, p) => n + p.labels.length, 0);
 ws.mergeCells(1, 1, 1, totalCols);
-ws.getCell(1, 1).value = 'BROGA COMPETITOR SALES ANALYSIS';
+ws.getCell(1, 1).value = `${DEVELOPMENT.toUpperCase()} COMPETITOR SALES ANALYSIS`;
 ws.getCell(1, 1).font = { name: 'Aptos Display', size: 18, bold: true, color: { argb: 'FFFFFFFF' } };
 ws.getCell(1, 1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF172554' } };
 ws.getCell(1, 1).alignment = { vertical: 'middle' };
@@ -333,7 +347,7 @@ readme.addRows([
   ['Sales Status','Signed units divided by that group’s confirmed total, rounded to a whole percentage for display. Booking-only observations are not treated as zero signed sales.'],
   ['Weekly Change','The signed-unit change versus the weekly baseline. If the denominator changed, the workbook flags review instead of presenting a misleading sales change.'],
   ['Scope','Birchpark remains four terrace groups and excludes rumah bandar. Sapphire uses the terrace-only comparison scope. Springvale keeps the 27-unit front-kitchen and 308-unit rear-kitchen groups separate.'],
-  ['OneDrive destination','Use a separate file named Broga_Competitor_Sales_Analysis.xlsx. Do not overwrite the original source workbook.'],
+  ['OneDrive destination',`Use a separate file named ${OUT_NAME}. Do not overwrite the original source workbook.`],
 ]);
 readme.getColumn(1).width = 26; readme.getColumn(2).width = 115;
 for (let r = 1; r <= readme.rowCount; r++) {

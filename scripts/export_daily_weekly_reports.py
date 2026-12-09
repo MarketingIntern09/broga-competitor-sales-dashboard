@@ -3,9 +3,14 @@
 
 Run after scripts/export_competitor_workbook.mjs. Reads the generated workbook's
 Historical Records sheet; does not alter the TEDUH collector or its JSON history.
+
+Usage: python scripts/export_daily_weekly_reports.py [development]   (default "Broga")
+Only that development's projects (data/projects.json) are included. Broga keeps the file
+names Broga_*.xlsx; Subang Bestari writes Subang_Bestari_*.xlsx.
 """
 import json
 import re
+import sys
 from datetime import datetime, date, timedelta
 from pathlib import Path
 from collections import defaultdict
@@ -18,9 +23,28 @@ from openpyxl.comments import Comment
 from openpyxl.utils import get_column_letter
 
 ROOT = Path.cwd()
-SOURCE = ROOT / "Broga_Competitor_Sales_Analysis.xlsx"
-DAILY_OUT = ROOT / "Broga_Daily_Tracking.xlsx"
-WEEKLY_OUT = ROOT / "Broga_Weekly_Tracking.xlsx"
+PROJECTS_FILE = ROOT / "data" / "projects.json"
+LISTED = json.loads(PROJECTS_FILE.read_text(encoding="utf-8"))
+DEVELOPMENT = (sys.argv[1] if len(sys.argv) > 1 else "Broga").strip()
+if DEVELOPMENT not in LISTED.get("developments", []):
+    raise SystemExit(f"Unknown development {DEVELOPMENT!r}; data/projects.json lists {LISTED.get('developments')}.")
+PREFIX = re.sub(r"\s+", "_", DEVELOPMENT)       # "Subang Bestari" -> "Subang_Bestari"
+DEV_TITLE = DEVELOPMENT.upper()
+SOURCE = ROOT / f"{PREFIX}_Competitor_Sales_Analysis.xlsx"
+DAILY_OUT = ROOT / f"{PREFIX}_Daily_Tracking.xlsx"
+WEEKLY_OUT = ROOT / f"{PREFIX}_Weekly_Tracking.xlsx"
+
+
+def development_of(project):
+    """A project's development from data/projects.json; projects not listed there (older Broga names) count as Broga."""
+    for p in LISTED.get("projects", []):
+        if p.get("project") == project:
+            return p.get("development") or "Broga"
+    return "Broga"
+
+
+def in_development(project):
+    return development_of(project) == DEVELOPMENT
 GREEN, BROWN, SAGE, CREAM = "526747", "8B6F4E", "E8EDE3", "F3EBDD"
 WHITE, DARK, GRAY, LINE, PALE, AMBER, LIGHT = "FFFFFF", "263126", "666666", "D7DCCF", "DCE8D5", "F6E5C9", "F7F8F4"
 UP_FILL, UP_FONT = "FFC7CE", "9C0006"      # weekly increase: light red fill, dark red text
@@ -295,7 +319,7 @@ def create_daily(records, groups, lookup, by_group):
     last_day = TODAY.day
     month_start = date(y, m, 1)
     month_end = TODAY
-    title(ws, len(groups) + 1, f"BROGA COMPETITOR SALES ANALYSIS | DAILY TRACKER | {month_name(y,m).upper()}")
+    title(ws, len(groups) + 1, f"{DEV_TITLE} COMPETITOR SALES ANALYSIS | DAILY TRACKER | {month_name(y,m).upper()}")
     write_group_headers(ws, groups, 2)
     previous_lookup = build_previous_lookup(by_group, groups, month_start, month_end)
     rr = 5
@@ -364,7 +388,7 @@ def create_weekly(records, groups, lookup, by_group):
         # Weekly tracker uses a compact one-row title, matching the daily tracker's
         # clear visual hierarchy while removing the two redundant explanatory rows.
         ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=len(groups)+1)
-        c = ws.cell(1, 1, f"BROGA COMPETITOR SALES ANALYSIS | WEEKLY TRACKER | {month_name(y,m).upper()}")
+        c = ws.cell(1, 1, f"{DEV_TITLE} COMPETITOR SALES ANALYSIS | WEEKLY TRACKER | {month_name(y,m).upper()}")
         c.fill = PatternFill("solid", fgColor=GREEN)
         c.font = Font(name="Aptos Display", size=15, bold=True, color=WHITE)
         c.alignment = Alignment(vertical="center")
@@ -428,7 +452,7 @@ def create_snapshot_history(records, by_group, history_rows):
         "Units / Total", "Signed %", "Change vs Previous", "Source / Validation Notes"
     ]
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=len(headers))
-    c = ws.cell(1, 1, "BROGA COMPETITOR SALES ANALYSIS | SNAPSHOT HISTORY")
+    c = ws.cell(1, 1, f"{DEV_TITLE} COMPETITOR SALES ANALYSIS | SNAPSHOT HISTORY")
     c.fill = PatternFill("solid", fgColor=GREEN)
     c.font = Font(name="Aptos Display", size=15, bold=True, color=WHITE)
     c.alignment = Alignment(vertical="center")
@@ -571,7 +595,16 @@ def dashboard_data():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     start = html.index("const DATA=") + len("const DATA=")
     end = start + re.search(r";\r?\nconst \$", html[start:]).start()
-    return json.loads(html[start:end])
+    data = json.loads(html[start:end])
+    # Every project in data/projects.json counts as a dashboard project (as on the page); then keep
+    # only this development's. Broga = the page's own list, in its own order.
+    data["allProjects"] = list(dict.fromkeys(data.get("projects", []) + [p["project"] for p in LISTED.get("projects", [])]))
+    endpoints = {e["project"]: e for e in data.get("endpoints", [])}
+    for p in LISTED.get("projects", []):
+        endpoints.setdefault(p["project"], {"project": p["project"], "id": p["id"]})
+    data["endpoints"] = [e for e in endpoints.values() if in_development(e["project"])]
+    data["projects"] = [p for p in data["allProjects"] if in_development(p)]
+    return data
 
 
 def dashboard_endpoint_codes():
@@ -702,7 +735,7 @@ def create_master_view(history_rows):
     ws = wb.create_sheet(MASTER_NAME, 0)
     blocks = [(p, master_columns(p, history_rows)) for p in projects]
     width = max((len(c) for _, c in blocks), default=1) + 1
-    title(ws, width, "BROGA COMPETITOR SALES STATUS | MASTER VIEW")
+    title(ws, width, f"{DEV_TITLE} COMPETITOR SALES STATUS | MASTER VIEW")
     note = ws.cell(2, 1, f"Land Area, BUA, prices and rebate are as recorded on {DETAILS_DATE:%d/%m/%Y} and carried "
                          "forward until a dated survey update ('Save for everyone' on the dashboard), which applies from "
                          "its survey date ('None' = no longer applies); grey '—' = earlier values not in saved data. "
@@ -782,7 +815,7 @@ def validate_master_view(blocks, records):
     data = dashboard_data()
     base_details, shared = data.get("propertyDetails", {}), shared_details()
     for p, entries in shared.items():
-        if p not in data.get("projects", []):
+        if p not in data.get("allProjects", []):
             problems.append(f"data/property-details.json has unknown project {p!r}")
         for e in entries:
             if date.fromisoformat(e["surveyDate"]) < DETAILS_DATE:
@@ -854,8 +887,13 @@ def validate_master_view(blocks, records):
 
 def create_reference_sheet():
     """Add the TEDUH search reference (keyword, project code, data link) for checking projects in a browser."""
-    reference = json.loads((ROOT / "data" / "teduh-reference.json").read_text(encoding="utf-8"))["projects"]
+    reference = [r for r in json.loads((ROOT / "data" / "teduh-reference.json").read_text(encoding="utf-8"))["projects"]
+                 if in_development(r["project"])]
     collected = dashboard_endpoint_codes()
+    # Projects with no reference entry yet (e.g. new in data/projects.json): list their TEDUH code.
+    for p in LISTED.get("projects", []):
+        if p.get("development") == DEVELOPMENT and not any(r["project"] == p["project"] for r in reference):
+            reference.append({"project": p["project"], "keyword": "", "code": p["id"], "teduhName": p.get("teduhName", "")})
     for item in reference:
         code = collected.get(item["project"])
         if code and item["code"] and code != item["code"]:
@@ -866,8 +904,8 @@ def create_reference_sheet():
     if name in wb.sheetnames:
         del wb[name]
     ws = wb.create_sheet(name)
-    headers = ["BROGA Developer", "Search Keyword", "Project Code and Name", "TEDUH Data Link"]
-    title(ws, len(headers), "BROGA COMPETITOR SALES ANALYSIS | TEDUH SEARCH REFERENCE")
+    headers = [f"{DEV_TITLE} Developer", "Search Keyword", "Project Code and Name", "TEDUH Data Link"]
+    title(ws, len(headers), f"{DEV_TITLE} COMPETITOR SALES ANALYSIS | TEDUH SEARCH REFERENCE")
     for col, header in enumerate(headers, 1):
         style_cell(ws.cell(3, col, header), BROWN, True, WHITE, size=9)
     ws.row_dimensions[3].height = 28
@@ -955,6 +993,9 @@ def validate_outputs(records, groups, lookup):
 
 
 def main():
+    if DEVELOPMENT != "Broga" and not SOURCE.exists():
+        print(f"::notice::{SOURCE.name} was not built (no {DEVELOPMENT} history yet); {WEEKLY_OUT.name} skipped.")
+        return
     records=read_records()
     if not records: raise ValueError("No valid signed records found in Historical Records.")
     history_rows=read_history_rows()

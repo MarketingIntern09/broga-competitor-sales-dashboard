@@ -36,7 +36,10 @@ const html = await fs.readFile('index.html', 'utf8');
 const start = html.indexOf('const DATA=') + 'const DATA='.length;
 const data = JSON.parse(html.slice(start, start + html.slice(start).search(/;\r?\nconst \$/)));
 if (!project) fail('the issue has no "project:" line.');
-if (!data.projects.includes(project)) fail(`"${project}" is not a dashboard project (${data.projects.join(', ')}).`);
+// Dashboard projects = those built into index.html plus every project in data/projects.json (any development).
+const listed = await fs.readFile('data/projects.json', 'utf8').then(t => JSON.parse(t).projects.map(p => p.project)).catch(() => []);
+const known = [...new Set([...data.projects, ...listed])];
+if (!known.includes(project)) fail(`"${project}" is not a dashboard project (${known.join(', ')}).`);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(surveyDate) || Number.isNaN(Date.parse(surveyDate))) fail(`survey date "${surveyDate}" must be YYYY-MM-DD.`);
 const todayMY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(new Date());
 if (surveyDate > todayMY) fail(`survey date ${surveyDate} is in the future.`);

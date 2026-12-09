@@ -1,0 +1,90 @@
+name: Add competitor project
+
+# Opened from the dashboard's "+ Add competitor project" form as a pre-filled issue.
+# Only issues opened by the repository owner or collaborators are applied.
+# Adds the project to data/projects.json (and a new development if needed), collects today's
+# TEDUH numbers for it, then starts the Excel refresh so the workbook and SharePoint copy update.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write  # to start the Excel refresh
+
+concurrency:
+  group: project-list
+  cancel-in-progress: false
+
+jobs:
+  add:
+    if: >-
+      startsWith(github.event.issue.title, 'Add project:') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the request and add it to data/projects.json
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set +e
+          node scripts/apply_add_project.mjs > result.txt 2>&1
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat result.txt
+
+      - name: Collect today's TEDUH numbers for the new project
+        if: steps.apply.outputs.code == '0'
+        continue-on-error: true
+        env:
+          ONLY_PROJECT: ${{ steps.apply.outputs.project }}
+        run: node scripts/collect_teduh.mjs
+
+      - name: Commit the project list and its first record
+        id: commit
+        if: steps.apply.outputs.code == '0'
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/projects.json data/teduh-history.json data/teduh-unit-prices.json
+          git commit -m "Add competitor project from issue #${ISSUE_NUMBER}"
+          git pull --rebase
+          git push
+
+      - name: Refresh the Excel and SharePoint copy now
+        if: steps.commit.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run weekly-excel-export.yml --ref main
+
+      - name: Report back on the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          APPLIED: ${{ steps.apply.outputs.code == '0' && steps.commit.outcome == 'success' }}
+        run: |
+          [ -f result.txt ] || echo "Not applied: the workflow failed before reading the issue." > result.txt
+          if [ "${{ steps.apply.outputs.code }}" = "0" ] && [ "$APPLIED" != "true" ]; then
+            echo "Not applied: the project could not be saved to GitHub (see the workflow log). Open a new request to retry." > result.txt
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body-file result.txt
+          if [ "$APPLIED" = "true" ]; then gh issue close "$ISSUE_NUMBER" --reason completed; fi

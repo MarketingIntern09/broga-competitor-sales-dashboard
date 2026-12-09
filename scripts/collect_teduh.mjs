@@ -1,26 +1,20 @@
-// Daily TEDUH collector for the Broga Competitor Sales Intelligence Dashboard.
+// Daily TEDUH collector for the Competitor Sales Intelligence Dashboard (Broga, Subang Bestari).
 // Runs on GitHub Actions; it does not write to the user's local computer.
 import fs from 'node:fs/promises';
 
 const OUT = 'data/teduh-history.json';
-const ENDPOINTS = [
-  { project: 'Balau Homes 2A', id: '20094-4', total: 113 },
-  { project: 'Balau Homes 2C', id: '20094-5', total: 48 },
-  { project: 'Springvale Sempurna Heights', id: '19321-4', total: 335, type: 'springvale' },
-  { project: 'Zinnia Residences', id: '19959-3', total: 149 },
-  { project: 'M Legasi Phase 1', id: '30897-1', total: 330, type: 'mlegasi1' },
-  { project: 'M Legasi Phase 2', id: '30897-2', total: 256, type: 'mlegasi2' },
-  { project: 'M Legasi Phase 3', id: '30897-3', total: 231, type: 'mlegasi3' },
-  { project: 'Sapphire Residence @Diamond City', id: '13170-7', total: 136, type: 'terrace' },
-  { project: 'Birchpark @Eco Forest', id: '19150-17', total: 152, type: 'birchpark' },
-  { project: 'Chorus @Setia Ecohill 2', id: '14421-21', total: 99 },
-  { project: 'Banyan @Setia Ecohill 2', id: '14421-22', total: 113 },
-  { project: 'Amani Gallery Homes', id: '6868-20', total: 81 },
-  // Added 2026-11-16 (TEDUH name RESIDENSI FLORA). Layouts mapped by TEDUH group, confirmed by the
-  // user from list prices: 60014 ≈ RM 777k (20' x 73' SPA RM 776k), 60015 ≈ RM 812k (20' x 80').
-  { project: 'Majestic Flora', id: '12069-7', total: 140, type: 'apigroups',
-    groups: [['60014', 128, '20’ x 73’'], ['60015', 12, '20’ x 80’']] }
-];
+// The competitor list lives in data/projects.json (one list for every development). The
+// collector reads every project in it, whatever its development; type/groups pick the unit split.
+const PROJECTS_FILE = 'data/projects.json';
+// ONLY_PROJECT=<name> collects just that project (used right after it is added from the dashboard);
+// every other project keeps today's record as it is.
+const ONLY = process.env.ONLY_PROJECT?.trim();
+const ENDPOINTS = JSON.parse(await fs.readFile(PROJECTS_FILE, 'utf8')).projects
+  .filter(p => !ONLY || p.project === ONLY)
+  .map(({ development, note, teduhName, added, addedFrom, ...e }) => e);
+if (!ENDPOINTS.length) throw new Error(ONLY ? `${PROJECTS_FILE} has no project named "${ONLY}"` : `${PROJECTS_FILE} lists no projects`);
+for (const e of ENDPOINTS) if (!e.project || !e.id || !Number.isFinite(e.total))
+  throw new Error(`${PROJECTS_FILE}: each project needs project, id and total (${JSON.stringify(e)})`);
 // Confirmed unit ranges for range-based scopes. data/scope-config.json is updated by a
 // "Confirm release" GitHub issue; the default keeps the collector working without it.
 const DEFAULT_SCOPE = { 'Springvale Sempurna Heights': { unitPrefix: 'L', groups: [
@@ -278,7 +272,8 @@ for (const endpoint of ENDPOINTS) {
 const byKey=new Map(store.records.map(r=>[`${r.project}|${r.date}`,r]));
 for (const snapshot of collected) byKey.set(`${snapshot.project}|${snapshot.date}`,snapshot);
 store.schemaVersion=2;
-store.lastRun={timestamp:new Date().toISOString(),date:MALAYSIA_DATE,attempted:ENDPOINTS.length,succeeded:collected.length,failed:failures};
+const runInfo={timestamp:new Date().toISOString(),date:MALAYSIA_DATE,attempted:ENDPOINTS.length,succeeded:collected.length,failed:failures};
+if(ONLY) store.lastSingleProjectRun={...runInfo,project:ONLY}; else store.lastRun=runInfo; // a one-project run does not replace the daily run's summary
 store.records=[...byKey.values()].sort((a,b)=>a.date.localeCompare(b.date)||a.project.localeCompare(b.project));
 await fs.writeFile(OUT,JSON.stringify(store,null,2)+'\n');
 // The price ledger is extra: a failure here must not lose the day's sales snapshot.
