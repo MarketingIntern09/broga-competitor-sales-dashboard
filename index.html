@@ -428,9 +428,9 @@ function applyDevelopment(file){
  if(DEV!=='Broga'){LOCAL_SNAPSHOT_KEY='teduhDailySnapshotsV1:'+DEV;const w=$('sharepointWorkbook');if(w)w.remove();}
  document.title=`${DEV} Competitor Tracking`;
  const sel=$('devSelect');
- sel.innerHTML=devs.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('');
+ sel.innerHTML=devs.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('')+`<option value="${NEW_DEV}">+ Add new development…</option>`;
  sel.value=DEV;
- sel.onchange=()=>{const d=sel.value;if(d===DEV)return;try{localStorage.setItem(DEV_KEY,d)}catch(err){}const u=new URL(location.href);u.searchParams.set('dev',d);location.href=u.toString();};
+ sel.onchange=()=>{const d=sel.value;if(d===NEW_DEV){sel.value=DEV;openAddProject({newDevelopment:true});return;}if(d===DEV)return;try{localStorage.setItem(DEV_KEY,d)}catch(err){}const u=new URL(location.href);u.searchParams.set('dev',d);location.href=u.toString();};
  const empty=!DATA.projects.length;
  document.body.classList.toggle('dev-empty',empty);
  $('devEmpty').classList.toggle('hidden',!empty);
@@ -442,12 +442,12 @@ function applyDevelopment(file){
 // "+ Add competitor project": checks the TEDUH ID in this browser, then opens a pre-filled GitHub issue
 // ("Add project: ..."). The add-project GitHub job checks it again, adds it to data/projects.json and collects it.
 const NEW_DEV='__new';
-function openAddProject(){
+function openAddProject(opts={}){
  let checked=null;
- modal('Add a competitor project',`<p class="muted" style="font-size:13px">Adds a TEDUH project to the shared list for everyone: the dashboard, the daily collection and the Excel. All of the project's units are compared. Projects that must be split into batches or layouts need a custom setup instead.</p>
+ modal('Add a competitor project',`${opts.newDevelopment?'<p style="font-size:13px">A new development starts with its first competitor project. Type the development name, then that project\'s TEDUH ID and name.</p>':''}<p class="muted" style="font-size:13px">Adds a TEDUH project to the shared list for everyone: the dashboard, the daily collection and the Excel. All of the project's units are compared. Projects that must be split into batches or layouts need a custom setup instead.</p>
  <form id="addProjectForm" class="edit-grid">
-  <label>Project development<select name="development">${DEV_LIST.map(d=>`<option value="${esc(d)}"${d===DEV?' selected':''}>${esc(d)}</option>`).join('')}<option value="${NEW_DEV}">+ New development…</option></select></label>
-  <label id="newDevWrap" class="hidden">New development name<input name="newDevelopment" maxlength="40" placeholder="Name of the Newfields development"></label>
+  <label>Project development<select name="development">${DEV_LIST.map(d=>`<option value="${esc(d)}"${d===DEV?' selected':''}>${esc(d)}</option>`).join('')}<option value="${NEW_DEV}"${opts.newDevelopment?' selected':''}>+ New development…</option></select></label>
+  <label id="newDevWrap"${opts.newDevelopment?'':' class="hidden"'}>New development name<input name="newDevelopment" maxlength="40" placeholder="Name of the Newfields development"></label>
   <label>TEDUH project ID<input name="id" required placeholder="e.g. 20094-4" autocomplete="off"></label>
   <div class="wide"><button class="secondary" type="button" id="checkTeduh">Check on TEDUH</button></div>
   <div class="wide addcheck" id="teduhResult">Type the ID from the TEDUH website (the end of its project link), then press Check on TEDUH.</div>
@@ -457,6 +457,7 @@ function openAddProject(){
  const f=$('addProjectForm'),res=$('teduhResult');
  const say=(cls,html)=>{res.className='wide addcheck'+(cls?' '+cls:'');res.innerHTML=html;};
  f.development.onchange=()=>$('newDevWrap').classList.toggle('hidden',f.development.value!==NEW_DEV);
+ if(opts.newDevelopment){$('modalTitle').textContent='Add a new development';f.newDevelopment.focus();}
  f.id.oninput=()=>{checked=null;say('','Press Check on TEDUH to confirm this ID.');};
  $('addCancel').onclick=closeModal;
  const idOk=id=>/^\d{1,7}-\d{1,4}$/.test(id);
