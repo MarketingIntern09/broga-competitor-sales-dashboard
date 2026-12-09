@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write  # to start the Excel refresh right after a save
 
 concurrency:
   group: property-details
@@ -54,6 +55,16 @@ jobs:
           git commit -m "Update property details from issue #${ISSUE_NUMBER}"
           git pull --rebase
           git push
+
+      # Rebuild the Excel workbooks and upload the weekly one to SharePoint now,
+      # instead of waiting for the 09:00 run (user request 2026-12-09).
+      - name: Refresh the Excel and SharePoint copy now
+        if: steps.commit.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run weekly-excel-export.yml --ref main
 
       - name: Report back on the issue
         if: always()

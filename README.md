@@ -12,9 +12,9 @@ A daily tracker of competitor property sales, read from TEDUH (teduh.kpkt.gov.my
 | Time (Malaysia) | GitHub job (`.github/workflows/`) | What it does |
 |---|---|---|
 | 08:30 daily | `weekly-teduh-collection.yml` ("Daily TEDUH collection") | Runs `scripts/collect_teduh.mjs`, which reads each project from TEDUH and adds today's numbers to `data/teduh-history.json` and `data/teduh-unit-prices.json`, then commits them |
-| 09:00 daily | `weekly-excel-export.yml` ("Daily and Weekly Competitor Excel Refresh") | Builds the Excel workbooks and commits only `Broga_Weekly_Tracking.xlsx` (the daily and analysis workbooks are gitignored), then uploads it to SharePoint. The upload is skipped (with a notice) when the SharePoint secrets are not set |
+| 09:00 daily, and right after each "Save for everyone" | `weekly-excel-export.yml` ("Daily and Weekly Competitor Excel Refresh") | Builds the Excel workbooks and commits only `Broga_Weekly_Tracking.xlsx` (the daily and analysis workbooks are gitignored), then uploads it to SharePoint. The upload is skipped (with a notice) when the SharePoint secrets are not set |
 | When someone opens an issue titled `Confirm release: …` | `confirm-release.yml` | Records a developer's new batch of units in `data/scope-config.json` (repo owner or collaborators only) |
-| When someone opens an issue titled `Update details: …` | `update-details.yml` | Records property details in `data/property-details.json`, creating it on first use (repo owner or collaborators only; not yet tested since the repo moved) |
+| When someone opens an issue titled `Update details: …` | `update-details.yml` | Records property details in `data/property-details.json` (creating it on first use), then starts the Excel refresh so SharePoint is updated within a few minutes (repo owner or collaborators only; not yet tested since the repo moved) |
 | Manual only | `test-teduh.yml` | Checks that GitHub can reach TEDUH |
 
 The page (`index.html`) reads the files in `data/` and has a "Refresh from TEDUH" button. It first asks TEDUH directly; browsers often block that, so it then falls back to the latest `data/teduh-history.json` in this repo.
