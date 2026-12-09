@@ -21,7 +21,7 @@ Within a few minutes the "Add competitor project" job (`.github/workflows/add-pr
 - checks that the person is the repo owner or a collaborator, that the ID works on TEDUH, and that the name and ID are not already used;
 - adds the project to `data/projects.json` (and the development, if new), with TEDUH's unit count as the total (the whole project is compared);
 - collects today's TEDUH numbers for that project only (other projects keep today's record);
-- starts the Excel refresh: the development's `<Development>_Weekly_Tracking.xlsx` is rebuilt, committed and uploaded to SharePoint;
+- starts the Excel refresh: the development's `<Development>_Weekly_Tracking.xlsx` is rebuilt and uploaded to SharePoint;
 - comments on the request saying what was done (or why not) and closes it.
 
 Reload the dashboard afterwards. Weekly movement starts once there is a week of daily records. Add land area, BUA and prices with **Edit property details** → **Save for everyone**.
@@ -66,7 +66,7 @@ If step 2 is red or the upload line is missing, open the failed step's log and r
 ## Working together (more than one person or Claude)
 
 - **One shared code base:** this repo. Each person has a working copy (clone) on their laptop. Before every task run `git pull`; after a change the user has approved, commit and push to `main` (main is the live dashboard). Suggested (not a recorded rule): build bigger changes (layout, scripts, workflows) on a branch and agree them with the repo owner first.
-- **Where to keep a clone:** in your own working folder in the SharePoint library (company policy: working files stay in the department library), e.g. your `02_Working` folder. Not in `03_Outputs`: the clone contains its own copy of `Broga_Weekly_Tracking.xlsx`, which looks like the real file but only changes on `git pull`. The real files are in `03_Outputs/TEDUH Excel Files`.
+- **Where to keep a clone:** in your own working folder in the SharePoint library (company policy: working files stay in the department library), e.g. your `02_Working` folder. Not in `03_Outputs`, which is for finished outputs. A clone holds no Excel: the workbooks are not kept in this repo, only in `03_Outputs/TEDUH Excel Files`.
 - **Who looks after what:** Broga is looked after by the repo owner (MarketingIntern09), Subang Bestari by WilliamKhooNF (collaborator). Do not change another development's projects, data or Excel without that person's agreement.
 - **Typing into the Excel is overwritten:** every Excel job run (daily 09:00, and after each Add project or Edit property details save) rebuilds the whole workbook, so cells typed by hand are lost. Make changes through the dashboard (**Edit property details**, **+ Add competitor project**, **Confirm release**).
 - **What TEDUH has and what it does not:** per unit, the TEDUH feed this tracker reads gives the unit number, a sales status (`status` / `statusJualan`), Bumi quota (`kuota`, `kuotaBumi`), list price (`hargaJualan`) and the price in the signed SPA (`hargaSPJB`). Land area, built-up area, rebate and remarks are **not** on TEDUH: they come from site surveys, entered with **Edit property details**.
@@ -79,7 +79,7 @@ If step 2 is red or the upload line is missing, open the failed step's log and r
 | Time (Malaysia) | GitHub job (`.github/workflows/`) | What it does |
 |---|---|---|
 | 08:30 daily | `weekly-teduh-collection.yml` ("Daily TEDUH collection") | Runs `scripts/collect_teduh.mjs`, which reads each project in `data/projects.json` (both developments) from TEDUH and adds today's numbers to `data/teduh-history.json` and `data/teduh-unit-prices.json`, then commits them |
-| 09:00 daily, and right after each "Save for everyone" | `weekly-excel-export.yml` ("Daily and Weekly Competitor Excel Refresh") | Builds the Excel workbooks per development and commits only the weekly ones, `Broga_Weekly_Tracking.xlsx` and one per other development that has projects (e.g. `Subang_Bestari_Weekly_Tracking.xlsx`) (the daily and analysis workbooks are gitignored), then uploads them to SharePoint. The upload is skipped (with a notice) when the SharePoint secrets are not set |
+| 09:00 daily, and right after each "Save for everyone" | `weekly-excel-export.yml` ("Daily and Weekly Competitor Excel Refresh") | Builds the Excel workbooks per development from the files in `data/` and uploads the weekly ones, `Broga_Weekly_Tracking.xlsx` and one per other development that has projects (e.g. `Subang_Bestari_Weekly_Tracking.xlsx`), to SharePoint `03_Outputs/TEDUH Excel Files`. No workbook is committed to this repo (since 9 Dec 2026); each run also keeps all workbooks as a downloadable run artifact for 30 days. The upload is skipped (with a notice) when the SharePoint secrets are not set |
 | When someone opens an issue titled `Confirm release: …` | `confirm-release.yml` | Records a developer's new batch of units in `data/scope-config.json` (repo owner or collaborators only) |
 | When someone opens an issue titled `Add project: …` (the dashboard's "+ Add competitor project") | `add-project.yml` | Adds the project to `data/projects.json`, collects it from TEDUH and starts the Excel refresh (repo owner or collaborators only) |
 | When someone opens an issue titled `Update details: …` | `update-details.yml` | Records property details in `data/property-details.json` (creating it on first use), then starts the Excel refresh so SharePoint is updated within a few minutes (repo owner or collaborators only; not yet tested since the repo moved) |
@@ -103,7 +103,7 @@ The page (`index.html`) reads the files in `data/` and has a "Refresh from TEDUH
 | `data/teduh-history.json`, `data/teduh-unit-prices.json` | Daily history. Never overwrite or delete past days |
 | `data/scope-config.json` | Confirmed unit ranges and batch releases |
 | `data/teduh-reference.json` | Reference details per project |
-| `Broga_Weekly_Tracking.xlsx`, `<Development>_Weekly_Tracking.xlsx` | Weekly workbook per development for management (rebuilt daily; other developments only once they have projects and history) |
+| (not in the repo) `<Development>_Weekly_Tracking.xlsx` | Weekly workbook per development for management, rebuilt on every Excel job run and kept only in SharePoint `03_Outputs/TEDUH Excel Files` (other developments only once they have projects and history). Older versions: SharePoint version history, or the run artifacts in Actions (30 days) |
 
 ## Secrets (optional)
 
