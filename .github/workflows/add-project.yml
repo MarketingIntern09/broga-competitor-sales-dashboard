@@ -13,8 +13,10 @@ permissions:
   issues: write
   actions: write  # to start the Excel refresh
 
+# Same group as the daily TEDUH collection: both commit data/teduh-history.json, so they must
+# never run at the same time (one push would be rejected and that run's history lost).
 concurrency:
-  group: project-list
+  group: daily-teduh-collection
   cancel-in-progress: false
 
 jobs:
@@ -47,6 +49,7 @@ jobs:
           cat result.txt
 
       - name: Collect today's TEDUH numbers for the new project
+        id: collect
         if: steps.apply.outputs.code == '0'
         continue-on-error: true
         env:
@@ -85,6 +88,13 @@ jobs:
           [ -f result.txt ] || echo "Not applied: the workflow failed before reading the issue." > result.txt
           if [ "${{ steps.apply.outputs.code }}" = "0" ] && [ "$APPLIED" != "true" ]; then
             echo "Not applied: the project could not be saved to GitHub (see the workflow log). Open a new request to retry." > result.txt
+          fi
+          if [ "$APPLIED" = "true" ]; then
+            if [ "${{ steps.collect.outcome }}" = "success" ]; then
+              echo "- First TEDUH record: saved today." >> result.txt
+            else
+              echo "- First TEDUH record: NOT saved (TEDUH did not answer). The project is added; its numbers appear after the next daily collection (08:30)." >> result.txt
+            fi
           fi
           gh issue comment "$ISSUE_NUMBER" --body-file result.txt
           if [ "$APPLIED" = "true" ]; then gh issue close "$ISSUE_NUMBER" --reason completed; fi

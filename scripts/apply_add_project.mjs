@@ -67,7 +67,7 @@ console.log([
   `Applied: "${project}" added to ${isNewDevelopment ? 'the NEW development' : ''} ${development}.`.replace('  ', ' '),
   '',
   `- TEDUH ID ${id} = ${teduhName || '(no name returned)'}: ${units} units in ${groups.length} group(s)${types.length ? ` (${types.join(', ')})` : ''}. All ${units} units are compared.`,
-  `- Today's TEDUH numbers are collected now; the dashboard shows the project within a few minutes, and ${devFile}_Weekly_Tracking.xlsx is rebuilt.`,
+  `- Next: today's TEDUH numbers are collected for it and ${devFile}_Weekly_Tracking.xlsx is rebuilt; the dashboard shows the project within a few minutes.`,
   isNewDevelopment ? `- New development: it appears in the dashboard's "Project development" list, and its Excel is uploaded to the Marketing library folder 03_Outputs/${development} Competitor Sales.` : '',
   groups.length > 1 ? '- This project has more than one unit group. If only some groups should be compared, ask for a custom split (the whole project is compared for now).' : '',
   '- Weekly movement starts once a week of daily records exists. Add land area, BUA and prices with "Edit property details" on the dashboard.',

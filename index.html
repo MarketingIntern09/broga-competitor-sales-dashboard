@@ -434,7 +434,7 @@ function applyDevelopment(file){
  const empty=!DATA.projects.length;
  document.body.classList.toggle('dev-empty',empty);
  $('devEmpty').classList.toggle('hidden',!empty);
- if(empty)$('devEmptyText').textContent=`No competitor projects have been added for ${DEV} yet. Add them to data/projects.json in the GitHub repo (see README); they appear here after the next daily TEDUH collection.`;
+ if(empty)$('devEmptyText').textContent=`No competitor projects have been added for ${DEV} yet. Press the button below to add the first one; it appears here a few minutes after the request is created on GitHub.`;
  $('addFirstProject').onclick=openAddProject;
  if($('addProjectBtn'))$('addProjectBtn').onclick=openAddProject;
  return !empty;
