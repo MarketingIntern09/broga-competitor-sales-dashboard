@@ -65,8 +65,8 @@ Recommended check (not a recorded rule): after any change to the collector, comp
     - replace the `ENDPOINTS` list in `scripts/collect_teduh.mjs` with the new competitor projects (Claude finds each TEDUH ID in the browser; the user confirms)
     - clear the Broga history in `data/` (start fresh) and reset `data/scope-config.json`
     - rename "Broga" in `index.html`, the scripts, the workflows and the Excel file name
-    - change the two issue links in `index.html` (`github.com/MarketingIntern09/broga-competitor-sales-dashboard/issues/new`) to the new repo
-    - remove or replace the "open in SharePoint" link at the top of `index.html` (it opens the Broga workbook)
+    - nothing to change for the save buttons and shared data: the page works out its own repo from its GitHub Pages address (`<owner>.github.io/<repo>`), and hides the Broga "open in SharePoint" button on copies. A copy pulled before 9 Dec 2026 still points to the Broga repo: replace its `index.html` with the current one first
+    - for the new tracker's own SharePoint Excel, ask IT for its own key and add the 5 secrets to the new repo; then add its own "open in SharePoint" link
 4. **Turn things on in GitHub.** Under **Actions**, enable workflows (GitHub may turn them off in a copy). Under **Settings → Pages**, set Source to branch `main`, folder `/`.
 5. **Test.** In **Actions**, run "Daily TEDUH collection" by hand, then check that the page shows the new projects and the numbers match TEDUH.
 
