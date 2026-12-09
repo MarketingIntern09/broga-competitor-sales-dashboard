@@ -11,8 +11,9 @@ concurrency:
   group: broga-competitor-workbook-refresh
   cancel-in-progress: false
 
+# Read only: the job builds the workbooks and uploads them to SharePoint; it commits nothing (since 9 Dec 2026).
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   export-and-publish:
