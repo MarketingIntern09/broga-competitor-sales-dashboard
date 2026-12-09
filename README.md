@@ -26,7 +26,7 @@ Within a few minutes the "Add competitor project" job (`.github/workflows/add-pr
 
 Reload the dashboard afterwards. Weekly movement starts once there is a week of daily records. Add land area, BUA and prices with **Edit property details** → **Save for everyone**.
 
-**New development:** it appears in the Project development list, gets its own `<Name>_Weekly_Tracking.xlsx` (spaces become `_`), and its Excel goes to the Marketing library folder `03_Outputs/<Name> Competitor Sales` (the same rule as Subang Bestari). Broga's Excel goes to `ONEDRIVE_FOLDER_PATH` as before.
+**New development:** it appears in the Project development list, gets its own `<Name>_Weekly_Tracking.xlsx` (spaces become `_`), and its Excel goes to the Marketing library folder `03_Outputs/<Name> Competitor Sales` (the same rule as Subang Bestari). Broga's Excel is in `03_Outputs/Broga Competitor Sales`.
 
 **Not possible from the form:** projects whose units must be split into batches or layouts (like Springvale or M Legasi), changing or removing a project, renaming a development. Ask Claude for these (edit `data/projects.json`, see below).
 
@@ -71,7 +71,7 @@ The page (`index.html`) reads the files in `data/` and has a "Refresh from TEDUH
 | `data/projects.json` | The competitor list for both developments (name, TEDUH ID, total, development) |
 | `scripts/collect_teduh.mjs` | Daily collector; reads `data/projects.json` |
 | `scripts/export_competitor_workbook.mjs`, `scripts/export_daily_weekly_reports.py` | Build the Excel workbooks for one development: `node scripts/export_competitor_workbook.mjs "Subang Bestari"` then `python scripts/export_daily_weekly_reports.py "Subang Bestari"` (no name = Broga) |
-| `scripts/upload_to_onedrive.mjs` | Uploads the weekly workbooks to SharePoint (needs secrets): Broga to `ONEDRIVE_FOLDER_PATH`, every other development to `03_Outputs/<development> Competitor Sales` |
+| `scripts/upload_to_onedrive.mjs` | Uploads the weekly workbooks to SharePoint (needs secrets): every development to `03_Outputs/<development> Competitor Sales` in the Marketing library (Broga: `03_Outputs/Broga Competitor Sales`) |
 | `scripts/apply_release_confirmation.mjs`, `scripts/apply_details_update.mjs`, `scripts/apply_add_project.mjs` | Run by the issue jobs |
 | `scripts/import_history_from_excel.py` | One-off import of older history from Excel |
 | `data/teduh-history.json`, `data/teduh-unit-prices.json` | Daily history. Never overwrite or delete past days |
@@ -81,7 +81,7 @@ The page (`index.html`) reads the files in `data/` and has a "Refresh from TEDUH
 
 ## Secrets (optional)
 
-The SharePoint upload needs 5 GitHub Actions secrets: `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `ONEDRIVE_DRIVE_ID`, `ONEDRIVE_FOLDER_PATH`. They are stored only in this repo's settings, never in the files. Everything else works without them.
+The SharePoint upload needs 4 GitHub Actions secrets: `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `ONEDRIVE_DRIVE_ID` (the old `ONEDRIVE_FOLDER_PATH` is no longer used). They are stored only in this repo's settings, never in the files. Everything else works without them.
 
 A copy of this repo does **not** get these secrets. That is intended: the key belongs to another Newfields app with access to the whole Marketing library. If a new tracker needs the upload, ask IT for its own key. Never paste keys into Claude or into a file.
 

@@ -1,18 +1,18 @@
 // Uploads each development's weekly competitor workbook to a SharePoint library folder via Microsoft Graph.
-// Needs these GitHub Actions secrets: MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET, ONEDRIVE_DRIVE_ID, ONEDRIVE_FOLDER_PATH
-// (ONEDRIVE_FOLDER_PATH = folder inside the library, e.g. "Intern/03_Outputs/Dashboards/Broga Competitor Sales (TEDUH)").
+// Needs these GitHub Actions secrets: MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET, ONEDRIVE_DRIVE_ID (the Marketing library).
+// ONEDRIVE_FOLDER_PATH is no longer used (Broga moved out of Intern/ on 9 Dec 2026).
 import fs from 'node:fs';
 
-// Broga goes to ONEDRIVE_FOLDER_PATH as before. Every other development in data/projects.json goes to
-// 03_Outputs/<development> Competitor Sales in the same library (user's choice for Subang Bestari,
-// 9 Dec 2026), and only once its workbook exists: a development is built only when it has projects
-// and collected history.
-const required = ['MS_TENANT_ID', 'MS_CLIENT_ID', 'MS_CLIENT_SECRET', 'ONEDRIVE_DRIVE_ID', 'ONEDRIVE_FOLDER_PATH'];
+// Every development's workbook goes to 03_Outputs/<development> Competitor Sales in the Marketing library,
+// shared with everyone working on it (user's choice, 9 Dec 2026: Broga moved there from
+// Intern/03_Outputs/Dashboards/Broga Competitor Sales (TEDUH)). Broga must exist; other developments are
+// uploaded once their workbook exists (built only when they have projects and collected history).
+const required = ['MS_TENANT_ID', 'MS_CLIENT_ID', 'MS_CLIENT_SECRET', 'ONEDRIVE_DRIVE_ID'];
 const missing = required.filter(k => !process.env[k]);
 if (missing.length) throw new Error(`Missing GitHub Actions secrets: ${missing.join(', ')}`);
 const LISTED = JSON.parse(fs.readFileSync('data/projects.json', 'utf8'));
 const TARGETS = [
-  { file: 'Broga_Weekly_Tracking.xlsx', folder: process.env.ONEDRIVE_FOLDER_PATH, required: true },
+  { file: 'Broga_Weekly_Tracking.xlsx', folder: '03_Outputs/Broga Competitor Sales', required: true },
   ...(LISTED.developments ?? []).filter(d => d !== 'Broga').map(d =>
     ({ file: `${d.replace(/\s+/g, '_')}_Weekly_Tracking.xlsx`, folder: `03_Outputs/${d} Competitor Sales`, required: false })),
 ];
