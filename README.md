@@ -2,7 +2,7 @@
 
 A daily tracker of competitor property sales, read from TEDUH (teduh.kpkt.gov.my, the government's public portal for private housing projects). GitHub collects the numbers every morning, saves them in this repo, and shows them on a web page. No laptop needs to be on.
 
-- **Live page:** https://marketingintern09.github.io/broga-competitor-sales-dashboard/ (GitHub Pages, branch `main`, folder `/`)
+- **Live page:** https://newfieldscompanies.github.io/broga-competitor-sales-dashboard/ (GitHub Pages, branch `main`, folder `/`)
 - **Built for:** Newfields' Broga and Subang Bestari developments, on one shared page. Pick the development in the **Project development** list under the title (`?dev=Subang%20Bestari` opens Subang Bestari directly; the page remembers the last choice in each browser). Each development has its own Excel workbook. New competitor projects, and new developments, are added from the page itself: see "Adding a competitor project" below.
 
 **Note for Claude:** read this file first. To add a competitor, ask the user which development it is for and confirm the project name and TEDUH ID; do not guess project names, TEDUH IDs or unit groups.
@@ -83,7 +83,7 @@ If step 2 is red or the upload line is missing, open the failed step's log and r
 
 - **One shared code base:** this repo. Each person has a working copy (clone) on their laptop. Before every task run `git pull`; after a change the user has approved, commit and push to `main` (main is the live dashboard). Suggested (not a recorded rule): build bigger changes (layout, scripts, workflows) on a branch and agree them with the repo owner first.
 - **Where to keep a clone:** in your own working folder in the SharePoint library (company policy: working files stay in the department library), e.g. your `02_Working` folder. Not in `03_Outputs`, which is for finished outputs. A clone holds no Excel: the workbooks are not kept in this repo, only in `03_Outputs/TEDUH Excel Files`.
-- **Who looks after what:** Broga is looked after by the repo owner (MarketingIntern09), Subang Bestari by WilliamKhooNF (collaborator). Do not change another development's projects, data or Excel without that person's agreement.
+- **Who looks after what:** Broga is looked after by MarketingIntern09, Subang Bestari by WilliamKhooNF (collaborator). Do not change another development's projects, data or Excel without that person's agreement.
 - **Typing into the Excel is overwritten:** every Excel job run (daily 09:00, and after each Add project or Edit property details save) rebuilds the whole workbook, so cells typed by hand are lost. Make changes through the dashboard (**Edit property details**, **+ Add competitor project**, **Confirm release**).
 - **What TEDUH has and what it does not:** per unit, the TEDUH feed this tracker reads gives the unit number, a sales status (`status` / `statusJualan`), Bumi quota (`kuota`, `kuotaBumi`), list price (`hargaJualan`) and the price in the signed SPA (`hargaSPJB`). Land area, built-up area, rebate and remarks are **not** on TEDUH: they come from site surveys, entered with **Edit property details**.
 - **Collaborators only:** the dashboard's save buttons open a GitHub issue; the jobs act only on issues from the repo owner or a collaborator. Anyone else's request is skipped.
@@ -146,7 +146,7 @@ Recommended check (not a recorded rule): after any change to the collector, comp
 
 Not needed for Subang Bestari or any other new development: add it from the dashboard (see "Adding a competitor project"). These steps are for a completely separate copy.
 
-1. **Copy the repo.** Signed in to the new owner's GitHub account, open https://github.com/new/import and paste `https://github.com/MarketingIntern09/broga-competitor-sales-dashboard`. This keeps the hidden `.github` folder; uploading a zip through the website can lose it.
+1. **Copy the repo.** Signed in to the new owner's GitHub account, open https://github.com/new/import and paste `https://github.com/NewfieldsCompanies/broga-competitor-sales-dashboard`. This keeps the hidden `.github` folder; uploading a zip through the website can lose it.
 2. **Get the files on the laptop.** In the Claude desktop app (Code tab), ask Claude to download (clone) the new repo into your working folder in the approved SharePoint library (not `03_Outputs`).
 3. **Replace the Broga parts.** Ask Claude to:
     - replace the project list in `data/projects.json` with the new competitor projects (Claude finds each TEDUH ID in the browser; the user confirms)
