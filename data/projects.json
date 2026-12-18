@@ -2,8 +2,7 @@
  "about": "The one list of competitor projects. Each entry: development (which Newfields development it is compared with), project (name shown everywhere), id (TEDUH project ID, as in https://teduh.kpkt.gov.my/api/unit-projek-swasta/<id>), total (comparison units). type/groups only where the collector needs a special unit split (see scripts/collect_teduh.mjs). Read by the collector, the page and the Excel scripts.",
  "developments": [
   "Broga",
-  "Subang Bestari",
-  "Trinity"
+  "Subang Bestari"
  ],
  "projects": [
   {
@@ -111,15 +110,6 @@
    "total": 275,
    "teduhName": "QUEENSBURY @ MAHKOTA HILLS FASA 8A2 & 8A3 PARCEL 2",
    "added": "2026-12-09"
-  },
-  {
-   "development": "Trinity",
-   "project": "Kinrara",
-   "id": "31518-2",
-   "total": 37,
-   "teduhName": "TAMAN SRIKANDI",
-   "added": "2026-12-17",
-   "addedFrom": "issue #4"
   }
  ]
 }

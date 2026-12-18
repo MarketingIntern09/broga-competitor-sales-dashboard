@@ -30362,37 +30362,6 @@
       "source": "TEDUH API · scheduled snapshot"
     },
     {
-      "project": "Kinrara",
-      "date": "2026-12-17",
-      "raw": "0% Signed (0/37 units)",
-      "components": [
-        {
-          "label": "Signed",
-          "units": 0,
-          "total": 37,
-          "configuredTotal": 37,
-          "scopeChanged": false,
-          "reportedPct": 0,
-          "raw": "0/37 signed",
-          "group": "All configured comparison units"
-        }
-      ],
-      "signed": 0,
-      "booked": 0,
-      "total": 37,
-      "signedPct": 0,
-      "apiUnitCount": 37,
-      "configuredTotal": 37,
-      "previousTotal": null,
-      "totalChanged": false,
-      "apiUnitCountChanged": false,
-      "scopeWarnings": [],
-      "alerts": [],
-      "mappedId": "31518-2",
-      "static": {},
-      "source": "TEDUH API · scheduled snapshot"
-    },
-    {
       "project": "M Legasi Phase 1",
       "date": "2026-12-17",
       "raw": "100% Signed (111/111 units)\n98% Signed (135/138 units)\n98% Signed (79/81 units)",
