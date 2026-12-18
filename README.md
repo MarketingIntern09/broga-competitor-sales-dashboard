@@ -1,4 +1,4 @@
-# Competitor Sales Tracker (TEDUH) · Broga and Subang Bestari
+# Competitor Sales Tracker (TEDUH) 
 
 A daily tracker of competitor property sales, read from TEDUH (teduh.kpkt.gov.my, the government's public portal for private housing projects). GitHub collects the numbers every morning, saves them in this repo, and shows them on a web page. No laptop needs to be on.
 
