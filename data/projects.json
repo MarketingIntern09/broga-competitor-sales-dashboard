@@ -165,6 +165,15 @@
    "teduhName": "RESIDENSI DAYA",
    "added": "2026-12-18",
    "addedFrom": "issue #12"
+  },
+  {
+   "development": "Kinrara",
+   "project": "Trinity Rainfora",
+   "id": "10826-4",
+   "total": 535,
+   "teduhName": "RESIDENSI RIMBA FLORA",
+   "added": "2026-12-18",
+   "addedFrom": "issue #13"
   }
  ]
 }

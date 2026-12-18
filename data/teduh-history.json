@@ -30876,14 +30876,45 @@
       "mappedId": "30636-1",
       "static": {},
       "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Trinity Rainfora",
+      "date": "2026-12-18",
+      "raw": "72% Signed (383/535 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 383,
+          "total": 535,
+          "configuredTotal": 535,
+          "scopeChanged": false,
+          "reportedPct": 72,
+          "raw": "383/535 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 383,
+      "booked": 0,
+      "total": 535,
+      "signedPct": 71.58878504672897,
+      "apiUnitCount": 535,
+      "configuredTotal": 535,
+      "previousTotal": null,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "10826-4",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
     }
   ],
   "lastSingleProjectRun": {
-    "timestamp": "2026-12-18T02:15:16.864Z",
+    "timestamp": "2026-12-18T02:31:25.912Z",
     "date": "2026-12-18",
     "attempted": 1,
     "succeeded": 1,
     "failed": [],
-    "project": "Daya Residences"
+    "project": "Trinity Rainfora"
   }
 }
