@@ -49,7 +49,8 @@
 <script>
 // The repo this page is served from (<owner>.github.io/<repo>), so a copied tracker saves to and reads
 // from its own repo, not the Broga one. Opened any other way (e.g. locally) it falls back to Broga.
-const REPO=(()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/i),seg=location.pathname.split('/').filter(Boolean)[0];return m&&seg?`${m[1]}/${seg}`:'MarketingIntern09/broga-competitor-sales-dashboard';})();
+const REPO=(()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/i),seg=location.pathname.split('/').filter(Boolean)[0];const r=m&&seg?`${m[1]}/${seg}`:'MarketingIntern09/broga-competitor-sales-dashboard';return r.toLowerCase()==='marketingintern09/broga-competitor-sales-dashboard'?'MarketingIntern09/broga-competitor-sales-dashboard':r;})();
+// (The hostname is always lowercase; raw.githubusercontent.com caches the lowercase path separately and can serve stale data, so the Broga repo uses its exact name.)
 // Development shown on this page (Broga | Subang Bestari): ?dev= first, then this browser's last choice, then Broga.
 // data/projects.json says which development each project belongs to; a project not listed there counts as Broga.
 const DEV_KEY='teduhDevelopment';
