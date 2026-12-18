@@ -1,7 +1,7 @@
 {
-  "name": "Broga Competitor Tracking",
-  "short_name": "Broga Tracking",
-  "description": "Broga competitor sales tracking from TEDUH data.",
+  "name": "Competitor Sales Intelligence Tracking",
+  "short_name": "Competitor Tracking",
+  "description": "Competitor sales tracking from TEDUH data, for Newfields developments.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
