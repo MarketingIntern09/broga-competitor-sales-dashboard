@@ -936,7 +936,10 @@ def check_source_is_current(history_rows):
     if not teduh.exists():
         print("WARNING: data/teduh-history.json not found; freshness check skipped.")
         return
-    saved = [str(r.get("date", ""))[:10] for r in json.loads(teduh.read_text(encoding="utf-8")).get("records", [])]
+    # Only this development's records count: a new project in another development can have a newer
+    # first record (e.g. Myra Senja in Subang Bestari, 18 Dec 2026) and must not make this workbook "stale".
+    saved = [str(r.get("date", ""))[:10] for r in json.loads(teduh.read_text(encoding="utf-8")).get("records", [])
+             if in_development(r.get("project"))]
     saved = [d for d in saved if len(d) == 10]
     if not saved:
         return
