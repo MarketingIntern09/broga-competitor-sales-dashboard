@@ -30752,14 +30752,45 @@
       "mappedId": "20164-3",
       "static": {},
       "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Sentral Elit",
+      "date": "2026-12-18",
+      "raw": "66% Signed (511/774 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 511,
+          "total": 774,
+          "configuredTotal": 774,
+          "scopeChanged": false,
+          "reportedPct": 66,
+          "raw": "511/774 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 511,
+      "booked": 0,
+      "total": 774,
+      "signedPct": 66.02067183462532,
+      "apiUnitCount": 774,
+      "configuredTotal": 774,
+      "previousTotal": null,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "30636-1",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
     }
   ],
   "lastSingleProjectRun": {
-    "timestamp": "2026-12-18T02:07:58.999Z",
+    "timestamp": "2026-12-18T02:11:15.744Z",
     "date": "2026-12-18",
     "attempted": 1,
     "succeeded": 1,
     "failed": [],
-    "project": "Mosaic @ Nadayu 801"
+    "project": "Sentral Elit"
   }
 }
