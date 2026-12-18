@@ -30723,6 +30723,37 @@
       "source": "TEDUH API · scheduled snapshot"
     },
     {
+      "project": "Daya Residences",
+      "date": "2026-12-18",
+      "raw": "29% Signed (65/225 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 65,
+          "total": 225,
+          "configuredTotal": 225,
+          "scopeChanged": false,
+          "reportedPct": 29,
+          "raw": "65/225 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 65,
+      "booked": 0,
+      "total": 225,
+      "signedPct": 28.888888888888886,
+      "apiUnitCount": 225,
+      "configuredTotal": 225,
+      "previousTotal": null,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "30508-2",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
       "project": "Kanopi Residence",
       "date": "2026-12-18",
       "raw": "84% Signed (419/499 units)",
@@ -30848,11 +30879,11 @@
     }
   ],
   "lastSingleProjectRun": {
-    "timestamp": "2026-12-18T02:13:34.173Z",
+    "timestamp": "2026-12-18T02:15:16.864Z",
     "date": "2026-12-18",
     "attempted": 1,
     "succeeded": 1,
     "failed": [],
-    "project": "Kanopi Residence"
+    "project": "Daya Residences"
   }
 }

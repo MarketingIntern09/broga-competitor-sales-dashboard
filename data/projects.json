@@ -156,6 +156,15 @@
    "teduhName": "RESIDENSI KANOPI",
    "added": "2026-12-18",
    "addedFrom": "issue #11"
+  },
+  {
+   "development": "Subang Bestari",
+   "project": "Daya Residences",
+   "id": "30508-2",
+   "total": 225,
+   "teduhName": "RESIDENSI DAYA",
+   "added": "2026-12-18",
+   "addedFrom": "issue #12"
   }
  ]
 }
