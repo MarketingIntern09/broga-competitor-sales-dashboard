@@ -30690,14 +30690,45 @@
       "mappedId": "19959-3",
       "static": {},
       "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Myra Senja",
+      "date": "2026-12-18",
+      "raw": "27% Signed (105/384 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 105,
+          "total": 384,
+          "configuredTotal": 384,
+          "scopeChanged": false,
+          "reportedPct": 27,
+          "raw": "105/384 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 105,
+      "booked": 0,
+      "total": 384,
+      "signedPct": 27.34375,
+      "apiUnitCount": 384,
+      "configuredTotal": 384,
+      "previousTotal": null,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "20164-3",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
     }
   ],
   "lastSingleProjectRun": {
-    "timestamp": "2026-12-17T08:09:23.299Z",
-    "date": "2026-12-17",
+    "timestamp": "2026-12-18T01:58:29.271Z",
+    "date": "2026-12-18",
     "attempted": 1,
     "succeeded": 1,
     "failed": [],
-    "project": "Kinrara"
+    "project": "Myra Senja"
   }
 }
