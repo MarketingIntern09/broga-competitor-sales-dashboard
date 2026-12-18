@@ -1,0 +1,85 @@
+name: Remove competitor project
+
+# Opened from the dashboard's "Remove project" button as an issue (sent straight from the page with
+# the user's GitHub key, or as a pre-filled issue without one).
+# Only issues opened by the repository owner or collaborators are applied.
+# Removes the project and its saved data (scripts/apply_remove_project.mjs), then starts the
+# Excel refresh so the workbook and SharePoint copy update.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write  # to start the Excel refresh
+
+# Same group as the daily TEDUH collection: both commit data/teduh-history.json, so they must
+# never run at the same time (one push would be rejected and that run's changes lost).
+concurrency:
+  group: daily-teduh-collection
+  cancel-in-progress: false
+
+jobs:
+  remove:
+    if: >-
+      startsWith(github.event.issue.title, 'Remove project:') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the request and remove the project
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set +e
+          node scripts/apply_remove_project.mjs > result.txt 2>&1
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat result.txt
+
+      - name: Commit the change
+        id: commit
+        if: steps.apply.outputs.code == '0'
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/projects.json data/teduh-history.json data/teduh-unit-prices.json data/property-details.json data/scope-config.json
+          git commit -m "Remove competitor project from issue #${ISSUE_NUMBER}"
+          git pull --rebase
+          git push
+
+      - name: Refresh the Excel and SharePoint copy now
+        if: steps.commit.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run weekly-excel-export.yml --ref main
+
+      - name: Report back on the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          APPLIED: ${{ steps.apply.outputs.code == '0' && steps.commit.outcome == 'success' }}
+        run: |
+          [ -f result.txt ] || echo "Not applied: the workflow failed before reading the issue." > result.txt
+          if [ "${{ steps.apply.outputs.code }}" = "0" ] && [ "$APPLIED" != "true" ]; then
+            echo "Not applied: the change could not be saved to GitHub (see the workflow log). Nothing was removed; open a new request to retry." > result.txt
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body-file result.txt
+          if [ "$APPLIED" = "true" ]; then gh issue close "$ISSUE_NUMBER" --reason completed; else gh issue close "$ISSUE_NUMBER" --reason "not planned"; fi

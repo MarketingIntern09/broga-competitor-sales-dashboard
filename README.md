@@ -28,7 +28,7 @@ Reload the dashboard afterwards. Weekly movement starts once there is a week of 
 
 **New development:** it appears in the Project development list and gets its own `<Name>_Weekly_Tracking.xlsx` (spaces become `_`), saved next to the others in the Marketing library folder `03_Outputs/TEDUH Excel Files`.
 
-**Not possible from the form:** projects whose units must be split into batches or layouts (like Springvale or M Legasi), changing or removing a project, renaming a development. Ask Claude for these (edit `data/projects.json`, see below).
+**Not possible from the form:** projects whose units must be split into batches or layouts (like Springvale or M Legasi), changing a project, renaming a development. Ask Claude for these (edit `data/projects.json`, see below).
 
 ### By hand (fallback)
 
@@ -47,6 +47,22 @@ All competitor projects are in **one file: `data/projects.json`**. The collector
 | `type`, `groups` | Only for projects whose units must be split into batches or layouts (see the Broga examples and `scripts/collect_teduh.mjs`). Leave them out for a normal project |
 
 A project added by hand appears after the next daily collection (08:30). Until a development has projects, its page says "No projects yet" and no workbook is built for it.
+
+## Removing a competitor project
+
+Click the project's **ⓘ**, press **Remove project**, then **OK**. The "Remove competitor project" job (`.github/workflows/remove-project.yml`, script `scripts/apply_remove_project.mjs`) checks that the person is the repo owner or a collaborator, then:
+
+- removes the project from `data/projects.json`, its daily records from `data/teduh-history.json`, its unit prices from `data/teduh-unit-prices.json`, and any saved details or release ranges;
+- removes its development from the list if no projects are left (never Broga). That development's old `<Development>_Weekly_Tracking.xlsx` is **not** deleted from SharePoint: delete it there by hand;
+- starts the Excel refresh, comments on the request and closes it.
+
+The original Broga projects built into `index.html` have no Remove button: removing one needs a code change. To undo a removal, revert the job's commit on GitHub.
+
+## GitHub key (send changes without opening GitHub)
+
+Without a key, Add, Remove, Save for everyone and Confirm release open GitHub with the request filled in, and you press **Create**. With a key, the page sends the request itself and (for Remove) waits for the result.
+
+Press **Connect GitHub key** in the toolbar and follow the steps: a classic GitHub token with the `public_repo` scope, from a repo owner or collaborator account. The page checks the account can push to this repo before saving it. The key is stored only in that browser's local storage, never in the repo: do not save it on a shared computer. Remove it from the same box, or delete the token on GitHub.
 
 ## Checklist after an update (where to check the Excel)
 
