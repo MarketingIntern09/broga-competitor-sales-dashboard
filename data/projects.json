@@ -2,7 +2,8 @@
  "about": "The one list of competitor projects. Each entry: development (which Newfields development it is compared with), project (name shown everywhere), id (TEDUH project ID, as in https://teduh.kpkt.gov.my/api/unit-projek-swasta/<id>), total (comparison units). type/groups only where the collector needs a special unit split (see scripts/collect_teduh.mjs). Read by the collector, the page and the Excel scripts.",
  "developments": [
   "Broga",
-  "Subang Bestari"
+  "Subang Bestari",
+  "Kinrara"
  ],
  "projects": [
   {
@@ -137,6 +138,15 @@
    "teduhName": "SENTRAL ELIT",
    "added": "2026-12-18",
    "addedFrom": "issue #9"
+  },
+  {
+   "development": "Kinrara",
+   "project": "Avantro Residences",
+   "id": "30190-1",
+   "total": 842,
+   "teduhName": "RESIDENSI AVANTRO",
+   "added": "2026-12-18",
+   "addedFrom": "issue #10"
   }
  ]
 }

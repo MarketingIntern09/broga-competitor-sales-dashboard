@@ -30692,6 +30692,37 @@
       "source": "TEDUH API · scheduled snapshot"
     },
     {
+      "project": "Avantro Residences",
+      "date": "2026-12-18",
+      "raw": "97% Signed (817/842 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 817,
+          "total": 842,
+          "configuredTotal": 842,
+          "scopeChanged": false,
+          "reportedPct": 97,
+          "raw": "817/842 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 817,
+      "booked": 0,
+      "total": 842,
+      "signedPct": 97.03087885985748,
+      "apiUnitCount": 842,
+      "configuredTotal": 842,
+      "previousTotal": null,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "30190-1",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
       "project": "Mosaic @ Nadayu 801",
       "date": "2026-12-18",
       "raw": "58% Signed (167/288 units)",
@@ -30786,11 +30817,11 @@
     }
   ],
   "lastSingleProjectRun": {
-    "timestamp": "2026-12-18T02:11:15.744Z",
+    "timestamp": "2026-12-18T02:12:24.749Z",
     "date": "2026-12-18",
     "attempted": 1,
     "succeeded": 1,
     "failed": [],
-    "project": "Sentral Elit"
+    "project": "Avantro Residences"
   }
 }
