@@ -72,5 +72,37 @@ for (const { file: f, folder: folderPath } of FILES) {
   }
   await new Promise(r => setTimeout(r, 1000));
 }
-if (failures.length) throw new Error(`${failures.length} of ${FILES.length} uploads failed:\n${failures.join('\n')}`);
+// Remove workbooks of developments that are no longer in data/projects.json (e.g. their last project was
+// removed). Graph moves them to the SharePoint recycle bin, so they can be restored. Only
+// <Name>_Weekly_Tracking.xlsx files in EXCEL_FOLDER are considered; Broga is never removed.
+const listedNames = new Set((LISTED.developments ?? []).map(d => d.replace(/\s+/g, '_')));
+if (!listedNames.has('Broga')) throw new Error('Broga is missing from data/projects.json developments; not removing any workbook.');
+const drive = encodeURIComponent(process.env.ONEDRIVE_DRIVE_ID);
+const folderEnc = EXCEL_FOLDER.split('/').map(encodeURIComponent).join('/');
+const listRes = await fetch(`https://graph.microsoft.com/v1.0/drives/${drive}/root:/${folderEnc}:/children?$select=id,name&$top=999`, {
+  headers: { Authorization: `Bearer ${token}` },
+});
+const listText = await listRes.text();
+if (!listRes.ok) {
+  failures.push(`listing ${EXCEL_FOLDER} failed (HTTP ${listRes.status}): ${listText.slice(0, 300)}`);
+} else {
+  const listed = JSON.parse(listText);
+  if (listed['@odata.nextLink']) throw new Error(`${EXCEL_FOLDER} has more files than one page; not removing any workbook.`);
+  for (const item of listed.value ?? []) {
+    const m = /^(.+)_Weekly_Tracking\.xlsx$/.exec(item.name);
+    if (!m || listedNames.has(m[1])) continue;
+    try {
+      const delRes = await fetch(`https://graph.microsoft.com/v1.0/drives/${drive}/items/${encodeURIComponent(item.id)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!delRes.ok && delRes.status !== 204) throw new Error(`HTTP ${delRes.status}: ${(await delRes.text()).slice(0, 300)}`);
+      console.log(`Removed ${item.name} (its development is no longer listed); moved to the SharePoint recycle bin.`);
+    } catch (err) {
+      failures.push(`remove ${item.name}: ${err.message}`);
+      console.error(`REMOVE FAILED ${item.name}: ${err.message}`);
+    }
+  }
+}
+if (failures.length) throw new Error(`${failures.length} workbook step(s) failed:\n${failures.join('\n')}`);
 console.log(`Weekly workbook(s) uploaded: ${FILES.map(t => t.file).join(', ')}.`);
