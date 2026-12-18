@@ -30692,6 +30692,37 @@
       "source": "TEDUH API · scheduled snapshot"
     },
     {
+      "project": "Mosaic @ Nadayu 801",
+      "date": "2026-12-18",
+      "raw": "58% Signed (167/288 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 167,
+          "total": 288,
+          "configuredTotal": 288,
+          "scopeChanged": false,
+          "reportedPct": 58,
+          "raw": "167/288 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 167,
+      "booked": 0,
+      "total": 288,
+      "signedPct": 57.986111111111114,
+      "apiUnitCount": 288,
+      "configuredTotal": 288,
+      "previousTotal": null,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "30790-1",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
       "project": "Myra Senja",
       "date": "2026-12-18",
       "raw": "27% Signed (105/384 units)",
@@ -30724,11 +30755,11 @@
     }
   ],
   "lastSingleProjectRun": {
-    "timestamp": "2026-12-18T01:58:29.271Z",
+    "timestamp": "2026-12-18T02:07:58.999Z",
     "date": "2026-12-18",
     "attempted": 1,
     "succeeded": 1,
     "failed": [],
-    "project": "Myra Senja"
+    "project": "Mosaic @ Nadayu 801"
   }
 }
