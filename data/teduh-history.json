@@ -30878,6 +30878,37 @@
       "source": "TEDUH API · scheduled snapshot"
     },
     {
+      "project": "SOHO Amantara",
+      "date": "2026-12-18",
+      "raw": "80% Signed (217/270 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 217,
+          "total": 270,
+          "configuredTotal": 270,
+          "scopeChanged": false,
+          "reportedPct": 80,
+          "raw": "217/270 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 217,
+      "booked": 0,
+      "total": 270,
+      "signedPct": 80.37037037037037,
+      "apiUnitCount": 270,
+      "configuredTotal": 270,
+      "previousTotal": null,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "30191-1",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
       "project": "Trinity Rainfora",
       "date": "2026-12-18",
       "raw": "72% Signed (383/535 units)",
@@ -30910,11 +30941,11 @@
     }
   ],
   "lastSingleProjectRun": {
-    "timestamp": "2026-12-18T02:31:25.912Z",
+    "timestamp": "2026-12-18T02:32:54.233Z",
     "date": "2026-12-18",
     "attempted": 1,
     "succeeded": 1,
     "failed": [],
-    "project": "Trinity Rainfora"
+    "project": "SOHO Amantara"
   }
 }
