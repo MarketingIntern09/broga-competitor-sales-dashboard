@@ -30723,6 +30723,37 @@
       "source": "TEDUH API · scheduled snapshot"
     },
     {
+      "project": "Kanopi Residence",
+      "date": "2026-12-18",
+      "raw": "84% Signed (419/499 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 419,
+          "total": 499,
+          "configuredTotal": 499,
+          "scopeChanged": false,
+          "reportedPct": 84,
+          "raw": "419/499 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 419,
+      "booked": 0,
+      "total": 499,
+      "signedPct": 83.96793587174348,
+      "apiUnitCount": 499,
+      "configuredTotal": 499,
+      "previousTotal": null,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "13017-47",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
       "project": "Mosaic @ Nadayu 801",
       "date": "2026-12-18",
       "raw": "58% Signed (167/288 units)",
@@ -30817,11 +30848,11 @@
     }
   ],
   "lastSingleProjectRun": {
-    "timestamp": "2026-12-18T02:12:24.749Z",
+    "timestamp": "2026-12-18T02:13:34.173Z",
     "date": "2026-12-18",
     "attempted": 1,
     "succeeded": 1,
     "failed": [],
-    "project": "Avantro Residences"
+    "project": "Kanopi Residence"
   }
 }

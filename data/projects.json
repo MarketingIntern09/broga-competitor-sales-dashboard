@@ -147,6 +147,15 @@
    "teduhName": "RESIDENSI AVANTRO",
    "added": "2026-12-18",
    "addedFrom": "issue #10"
+  },
+  {
+   "development": "Subang Bestari",
+   "project": "Kanopi Residence",
+   "id": "13017-47",
+   "total": 499,
+   "teduhName": "RESIDENSI KANOPI",
+   "added": "2026-12-18",
+   "addedFrom": "issue #11"
   }
  ]
 }
