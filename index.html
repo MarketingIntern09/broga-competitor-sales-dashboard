@@ -498,7 +498,7 @@ function applyDevelopment(file){
  preferredDisplay.splice(0,preferredDisplay.length,...keep,...DATA.projects.filter(p=>!covered.has(p)));
  if(DEV!=='Broga'){LOCAL_SNAPSHOT_KEY='teduhDailySnapshotsV1:'+DEV;}
  updateWorkbookLink();
- document.title=`${DEV} Competitor Tracking`;
+ document.title="Competitor Sales Intelligence Tracking";
  const sel=$('devSelect');
  sel.innerHTML=devs.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('')+`<option value="${NEW_DEV}">+ Add new development…</option>`;
  sel.value=DEV;
