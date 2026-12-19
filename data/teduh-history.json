@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "lastRun": {
-    "timestamp": "2026-12-18T05:44:47.827Z",
-    "date": "2026-12-18",
+    "timestamp": "2026-12-19T01:29:58.661Z",
+    "date": "2026-12-19",
     "attempted": 22,
     "succeeded": 22,
     "failed": []
@@ -31457,6 +31457,800 @@
     {
       "project": "Zinnia Residences",
       "date": "2026-12-18",
+      "raw": "25% Signed (37/149 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 37,
+          "total": 149,
+          "configuredTotal": 149,
+          "scopeChanged": false,
+          "reportedPct": 25,
+          "raw": "37/149 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 37,
+      "booked": 0,
+      "total": 149,
+      "signedPct": 24.832214765100673,
+      "apiUnitCount": 149,
+      "configuredTotal": 149,
+      "previousTotal": 149,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "19959-3",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Amani Gallery Homes",
+      "date": "2026-12-19",
+      "raw": "93% Signed (75/81 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 75,
+          "total": 81,
+          "configuredTotal": 81,
+          "scopeChanged": false,
+          "reportedPct": 93,
+          "raw": "75/81 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 75,
+      "booked": 0,
+      "total": 81,
+      "signedPct": 92.5925925925926,
+      "apiUnitCount": 81,
+      "configuredTotal": 81,
+      "previousTotal": 81,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "6868-20",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Avantro Residences",
+      "date": "2026-12-19",
+      "raw": "97% Signed (817/842 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 817,
+          "total": 842,
+          "configuredTotal": 842,
+          "scopeChanged": false,
+          "reportedPct": 97,
+          "raw": "817/842 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 817,
+      "booked": 0,
+      "total": 842,
+      "signedPct": 97.03087885985748,
+      "apiUnitCount": 842,
+      "configuredTotal": 842,
+      "previousTotal": 842,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "30190-1",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Balau Homes 2A",
+      "date": "2026-12-19",
+      "raw": "62% Signed (70/113 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 70,
+          "total": 113,
+          "configuredTotal": 113,
+          "scopeChanged": false,
+          "reportedPct": 62,
+          "raw": "70/113 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 70,
+      "booked": 0,
+      "total": 113,
+      "signedPct": 61.94690265486725,
+      "apiUnitCount": 113,
+      "configuredTotal": 113,
+      "previousTotal": 113,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "20094-4",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Balau Homes 2C",
+      "date": "2026-12-19",
+      "raw": "46% Signed (22/48 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 22,
+          "total": 48,
+          "configuredTotal": 48,
+          "scopeChanged": false,
+          "reportedPct": 46,
+          "raw": "22/48 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 22,
+      "booked": 0,
+      "total": 48,
+      "signedPct": 45.83333333333333,
+      "apiUnitCount": 48,
+      "configuredTotal": 48,
+      "previousTotal": 48,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "20094-5",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Banyan @Setia Ecohill 2",
+      "date": "2026-12-19",
+      "raw": "63% Signed (71/113 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 71,
+          "total": 113,
+          "configuredTotal": 113,
+          "scopeChanged": false,
+          "reportedPct": 63,
+          "raw": "71/113 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 71,
+      "booked": 0,
+      "total": 113,
+      "signedPct": 62.83185840707964,
+      "apiUnitCount": 113,
+      "configuredTotal": 113,
+      "previousTotal": 113,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "14421-22",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Birchpark @Eco Forest",
+      "date": "2026-12-19",
+      "raw": "100% Signed (46/46 units)\n100% Signed (56/56 units)\n100% Signed (25/25 units)\n44% Signed (11/25 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 46,
+          "total": 46,
+          "configuredTotal": 46,
+          "scopeChanged": false,
+          "reportedPct": 100,
+          "raw": "46/46 signed",
+          "group": "Group 57513"
+        },
+        {
+          "label": "Signed",
+          "units": 56,
+          "total": 56,
+          "configuredTotal": 56,
+          "scopeChanged": false,
+          "reportedPct": 100,
+          "raw": "56/56 signed",
+          "group": "Group 57514"
+        },
+        {
+          "label": "Signed",
+          "units": 25,
+          "total": 25,
+          "configuredTotal": 25,
+          "scopeChanged": false,
+          "reportedPct": 100,
+          "raw": "25/25 signed",
+          "group": "Group 57515"
+        },
+        {
+          "label": "Signed",
+          "units": 11,
+          "total": 25,
+          "configuredTotal": 25,
+          "scopeChanged": false,
+          "reportedPct": 44,
+          "raw": "11/25 signed",
+          "group": "Group 57516"
+        }
+      ],
+      "signed": 138,
+      "booked": 0,
+      "total": 152,
+      "signedPct": 90.78947368421053,
+      "apiUnitCount": 184,
+      "configuredTotal": 152,
+      "previousTotal": 152,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "19150-17",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Chorus @Setia Ecohill 2",
+      "date": "2026-12-19",
+      "raw": "78% Signed (77/99 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 77,
+          "total": 99,
+          "configuredTotal": 99,
+          "scopeChanged": false,
+          "reportedPct": 78,
+          "raw": "77/99 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 77,
+      "booked": 0,
+      "total": 99,
+      "signedPct": 77.77777777777779,
+      "apiUnitCount": 99,
+      "configuredTotal": 99,
+      "previousTotal": 99,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "14421-21",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Daya Residences",
+      "date": "2026-12-19",
+      "raw": "29% Signed (65/225 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 65,
+          "total": 225,
+          "configuredTotal": 225,
+          "scopeChanged": false,
+          "reportedPct": 29,
+          "raw": "65/225 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 65,
+      "booked": 0,
+      "total": 225,
+      "signedPct": 28.888888888888886,
+      "apiUnitCount": 225,
+      "configuredTotal": 225,
+      "previousTotal": 225,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "30508-2",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Kanopi Residence",
+      "date": "2026-12-19",
+      "raw": "84% Signed (419/499 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 419,
+          "total": 499,
+          "configuredTotal": 499,
+          "scopeChanged": false,
+          "reportedPct": 84,
+          "raw": "419/499 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 419,
+      "booked": 0,
+      "total": 499,
+      "signedPct": 83.96793587174348,
+      "apiUnitCount": 499,
+      "configuredTotal": 499,
+      "previousTotal": 499,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "13017-47",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "M Legasi Phase 1",
+      "date": "2026-12-19",
+      "raw": "100% Signed (111/111 units)\n98% Signed (135/138 units)\n98% Signed (79/81 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 111,
+          "total": 111,
+          "configuredTotal": 111,
+          "scopeChanged": false,
+          "reportedPct": 100,
+          "raw": "111/111 signed",
+          "group": "Group 1"
+        },
+        {
+          "label": "Signed",
+          "units": 135,
+          "total": 138,
+          "configuredTotal": 138,
+          "scopeChanged": false,
+          "reportedPct": 98,
+          "raw": "135/138 signed",
+          "group": "Group 2"
+        },
+        {
+          "label": "Signed",
+          "units": 79,
+          "total": 81,
+          "configuredTotal": 81,
+          "scopeChanged": false,
+          "reportedPct": 98,
+          "raw": "79/81 signed",
+          "group": "Group 3"
+        }
+      ],
+      "signed": 325,
+      "booked": 0,
+      "total": 330,
+      "signedPct": 98.48484848484848,
+      "apiUnitCount": 330,
+      "configuredTotal": 330,
+      "previousTotal": 330,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "30897-1",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "M Legasi Phase 2",
+      "date": "2026-12-19",
+      "raw": "92% Signed (24/26 units)\n99% Signed (125/126 units)\n95% Signed (99/104 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 24,
+          "total": 26,
+          "configuredTotal": 26,
+          "scopeChanged": false,
+          "reportedPct": 92,
+          "raw": "24/26 signed",
+          "group": "Group 1"
+        },
+        {
+          "label": "Signed",
+          "units": 125,
+          "total": 126,
+          "configuredTotal": 126,
+          "scopeChanged": false,
+          "reportedPct": 99,
+          "raw": "125/126 signed",
+          "group": "Group 2"
+        },
+        {
+          "label": "Signed",
+          "units": 99,
+          "total": 104,
+          "configuredTotal": 104,
+          "scopeChanged": false,
+          "reportedPct": 95,
+          "raw": "99/104 signed",
+          "group": "Group 3"
+        }
+      ],
+      "signed": 248,
+      "booked": 0,
+      "total": 256,
+      "signedPct": 96.875,
+      "apiUnitCount": 256,
+      "configuredTotal": 256,
+      "previousTotal": 256,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "30897-2",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "M Legasi Phase 3",
+      "date": "2026-12-19",
+      "raw": "77% Signed (34/44 units)\n91% Signed (77/85 units)\n33% Signed (34/102 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 34,
+          "total": 44,
+          "configuredTotal": 44,
+          "scopeChanged": false,
+          "reportedPct": 77,
+          "raw": "34/44 signed",
+          "group": "Group 1"
+        },
+        {
+          "label": "Signed",
+          "units": 77,
+          "total": 85,
+          "configuredTotal": 85,
+          "scopeChanged": false,
+          "reportedPct": 91,
+          "raw": "77/85 signed",
+          "group": "Group 2"
+        },
+        {
+          "label": "Signed",
+          "units": 34,
+          "total": 102,
+          "configuredTotal": 102,
+          "scopeChanged": false,
+          "reportedPct": 33,
+          "raw": "34/102 signed",
+          "group": "Group 3"
+        }
+      ],
+      "signed": 145,
+      "booked": 0,
+      "total": 231,
+      "signedPct": 62.77056277056276,
+      "apiUnitCount": 231,
+      "configuredTotal": 231,
+      "previousTotal": 231,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "30897-3",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Majestic Flora",
+      "date": "2026-12-19",
+      "raw": "16% Signed (20/128 units)\n25% Signed (3/12 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 20,
+          "total": 128,
+          "configuredTotal": 128,
+          "scopeChanged": false,
+          "reportedPct": 16,
+          "raw": "20/128 signed",
+          "group": "20’ x 73’",
+          "groupId": "60014"
+        },
+        {
+          "label": "Signed",
+          "units": 3,
+          "total": 12,
+          "configuredTotal": 12,
+          "scopeChanged": false,
+          "reportedPct": 25,
+          "raw": "3/12 signed",
+          "group": "20’ x 80’",
+          "groupId": "60015"
+        }
+      ],
+      "signed": 23,
+      "booked": 0,
+      "total": 140,
+      "signedPct": 16.428571428571427,
+      "apiUnitCount": 140,
+      "configuredTotal": 140,
+      "previousTotal": 140,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "12069-7",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Mosaic @ Nadayu 801",
+      "date": "2026-12-19",
+      "raw": "58% Signed (168/288 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 168,
+          "total": 288,
+          "configuredTotal": 288,
+          "scopeChanged": false,
+          "reportedPct": 58,
+          "raw": "168/288 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 168,
+      "booked": 0,
+      "total": 288,
+      "signedPct": 58.333333333333336,
+      "apiUnitCount": 288,
+      "configuredTotal": 288,
+      "previousTotal": 288,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "30790-1",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Myra Senja",
+      "date": "2026-12-19",
+      "raw": "27% Signed (105/384 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 105,
+          "total": 384,
+          "configuredTotal": 384,
+          "scopeChanged": false,
+          "reportedPct": 27,
+          "raw": "105/384 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 105,
+      "booked": 0,
+      "total": 384,
+      "signedPct": 27.34375,
+      "apiUnitCount": 384,
+      "configuredTotal": 384,
+      "previousTotal": 384,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "20164-3",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Queensbury @ Mahkota Hills",
+      "date": "2026-12-19",
+      "raw": "94% Signed (258/275 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 258,
+          "total": 275,
+          "configuredTotal": 275,
+          "scopeChanged": false,
+          "reportedPct": 94,
+          "raw": "258/275 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 258,
+      "booked": 0,
+      "total": 275,
+      "signedPct": 93.81818181818183,
+      "apiUnitCount": 275,
+      "configuredTotal": 275,
+      "previousTotal": 275,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "14070-8",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Sapphire Residence @Diamond City",
+      "date": "2026-12-19",
+      "raw": "35% Signed (48/136 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 48,
+          "total": 136,
+          "configuredTotal": 136,
+          "scopeChanged": false,
+          "reportedPct": 35,
+          "raw": "48/136 signed",
+          "group": "Rumah teres only"
+        }
+      ],
+      "signed": 48,
+      "booked": 0,
+      "total": 136,
+      "signedPct": 35.294117647058826,
+      "apiUnitCount": 449,
+      "configuredTotal": 136,
+      "previousTotal": 136,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "13170-7",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Sentral Elit",
+      "date": "2026-12-19",
+      "raw": "66% Signed (509/774 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 509,
+          "total": 774,
+          "configuredTotal": 774,
+          "scopeChanged": false,
+          "reportedPct": 66,
+          "raw": "509/774 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 509,
+      "booked": 0,
+      "total": 774,
+      "signedPct": 65.76227390180878,
+      "apiUnitCount": 774,
+      "configuredTotal": 774,
+      "previousTotal": 774,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "30636-1",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "SOHO Amantara",
+      "date": "2026-12-19",
+      "raw": "80% Signed (217/270 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 217,
+          "total": 270,
+          "configuredTotal": 270,
+          "scopeChanged": false,
+          "reportedPct": 80,
+          "raw": "217/270 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 217,
+      "booked": 0,
+      "total": 270,
+      "signedPct": 80.37037037037037,
+      "apiUnitCount": 270,
+      "configuredTotal": 270,
+      "previousTotal": 270,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "30191-1",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Springvale Sempurna Heights",
+      "date": "2026-12-19",
+      "raw": "4% Signed (1/27 units)\n47% Signed (161/346 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 1,
+          "total": 27,
+          "configuredTotal": 27,
+          "scopeChanged": false,
+          "reportedPct": 4,
+          "raw": "1/27 signed",
+          "group": "Group A · front-kitchen layout"
+        },
+        {
+          "label": "Signed",
+          "units": 161,
+          "total": 346,
+          "configuredTotal": 346,
+          "scopeChanged": false,
+          "reportedPct": 47,
+          "raw": "161/346 signed",
+          "group": "Group B · rear-kitchen layout"
+        }
+      ],
+      "signed": 162,
+      "booked": 0,
+      "total": 373,
+      "signedPct": 43.43163538873995,
+      "apiUnitCount": 373,
+      "configuredTotal": 373,
+      "previousTotal": 373,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "19321-4",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Trinity Rainfora",
+      "date": "2026-12-19",
+      "raw": "72% Signed (383/535 units)",
+      "components": [
+        {
+          "label": "Signed",
+          "units": 383,
+          "total": 535,
+          "configuredTotal": 535,
+          "scopeChanged": false,
+          "reportedPct": 72,
+          "raw": "383/535 signed",
+          "group": "All configured comparison units"
+        }
+      ],
+      "signed": 383,
+      "booked": 0,
+      "total": 535,
+      "signedPct": 71.58878504672897,
+      "apiUnitCount": 535,
+      "configuredTotal": 535,
+      "previousTotal": 535,
+      "totalChanged": false,
+      "apiUnitCountChanged": false,
+      "scopeWarnings": [],
+      "alerts": [],
+      "mappedId": "10826-4",
+      "static": {},
+      "source": "TEDUH API · scheduled snapshot"
+    },
+    {
+      "project": "Zinnia Residences",
+      "date": "2026-12-19",
       "raw": "25% Signed (37/149 units)",
       "components": [
         {
